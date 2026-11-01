@@ -1,0 +1,73 @@
+
+@baseUrl = http://localhost:5000/api/v1/profile
+@userId = 3aefba8f-872a-4370-8b34-7b4e5e1507b7
+
+### TEST 1: Empty programming skills
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "languages": [],
+  "experience": "Beginner",
+  "interests": ["Frontend"],
+  "preferred_difficulty": "Beginner",
+  "weekly_hours": 5,
+  "already_contributed": false
+}
+
+### TEST 2: Invalid experience
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "languages": ["Java"],
+  "experience": "Expert",
+  "interests": ["Frontend"],
+  "preferred_difficulty": "Beginner",
+  "weekly_hours": 5,
+  "already_contributed": false
+}
+
+### TEST 3: Invalid difficulty
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "languages": ["Java"],
+  "experience": "Beginner",
+  "interests": ["Frontend"],
+  "preferred_difficulty": "Advanced",
+  "weekly_hours": 5,
+  "already_contributed": false
+}
+
+### TEST 4: Invalid contribution value
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "languages": ["Java"],
+  "experience": "Beginner",
+  "interests": ["Frontend"],
+  "preferred_difficulty": "Beginner",
+  "weekly_hours": 5,
+  "already_contributed": "yes"
+}
+
+### TEST 5: Invalid weekly hours
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "languages": ["Java"],
+  "experience": "Beginner",
+  "interests": ["Frontend"],
+  "preferred_difficulty": "Beginner",
+  "weekly_hours": 169,
+  "already_contributed": false
+}
