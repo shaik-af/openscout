@@ -1,9 +1,20 @@
 
-@baseUrl = http://localhost:5000/api/v1/profile
+### ==========================================
+### OPENSCOUT — BACKEND API TESTS
+### ==========================================
+
+@baseUrl = http://localhost:5000/api/v1
+@profileUrl = {{baseUrl}}/profile
+@issueUrl = {{baseUrl}}/issues/search
 @userId = 3aefba8f-872a-4370-8b34-7b4e5e1507b7
 
+
+### ==========================================
+### DAY 2 — PROFILE VALIDATION TESTS
+### ==========================================
+
 ### TEST 1: Empty programming skills
-POST {{baseUrl}}
+POST {{profileUrl}}
 Content-Type: application/json
 
 {
@@ -17,7 +28,7 @@ Content-Type: application/json
 }
 
 ### TEST 2: Invalid experience
-POST {{baseUrl}}
+POST {{profileUrl}}
 Content-Type: application/json
 
 {
@@ -31,7 +42,7 @@ Content-Type: application/json
 }
 
 ### TEST 3: Invalid difficulty
-POST {{baseUrl}}
+POST {{profileUrl}}
 Content-Type: application/json
 
 {
@@ -45,7 +56,7 @@ Content-Type: application/json
 }
 
 ### TEST 4: Invalid contribution value
-POST {{baseUrl}}
+POST {{profileUrl}}
 Content-Type: application/json
 
 {
@@ -59,7 +70,7 @@ Content-Type: application/json
 }
 
 ### TEST 5: Invalid weekly hours
-POST {{baseUrl}}
+POST {{profileUrl}}
 Content-Type: application/json
 
 {
@@ -71,3 +82,127 @@ Content-Type: application/json
   "weekly_hours": 169,
   "already_contributed": false
 }
+
+
+### ==========================================
+### DAY 3 — ISSUE SEARCH API TESTS
+### ==========================================
+
+### TEST 6: Search CSS issues
+GET {{issueUrl}}?q=CSS
+
+### TEST 7: Search JavaScript issues
+GET {{issueUrl}}?q=JavaScript
+
+### TEST 8: Search Java issues
+GET {{issueUrl}}?q=Java
+
+### TEST 9: Search HTML issues
+GET {{issueUrl}}?q=HTML
+
+### TEST 10: Empty query
+GET {{issueUrl}}?q=
+
+### TEST 11: Missing query
+GET {{issueUrl}}
+
+### TEST 12: Invalid page number — page 0
+GET {{issueUrl}}?q=CSS&page=0
+
+### TEST 13: Invalid per_page — value above 100
+GET {{issueUrl}}?q=CSS&per_page=101
+
+### TEST 14: No matching results
+GET {{issueUrl}}?q=openscout-no-match-unique-987654321
+
+
+### ==========================================
+### DAY 3 — EXISTING HEALTH CHECK
+### ==========================================
+
+### TEST 15: Backend and database health
+GET {{baseUrl}}/health
+
+
+
+### =========================================
+### DAY 3 - PART 17.2
+### NORMALIZED ISSUE RESPONSE TEST
+### =========================================
+
+### Test 1: Search CSS issues and return only 2 results
+GET http://localhost:5000/api/v1/issues/search?q=CSS&per_page=2
+
+### Test 2: Search Java issues and return only 2 results
+GET http://localhost:5000/api/v1/issues/search?q=Java&per_page=2
+
+### Test 3: Search HTML issues and return only 2 results
+GET http://localhost:5000/api/v1/issues/search?q=HTML&per_page=2
+
+
+
+### =========================================
+### DAY 3 - PART 17.3
+### PAGINATION TESTS
+### =========================================
+
+### Test 1: CSS - Page 1
+GET http://localhost:5000/api/v1/issues/search?q=CSS&page=1&per_page=5
+
+### Test 2: CSS - Page 2
+GET http://localhost:5000/api/v1/issues/search?q=CSS&page=2&per_page=5
+
+### Test 3: CSS - Page 3
+GET http://localhost:5000/api/v1/issues/search?q=CSS&page=3&per_page=5
+
+### Test 4: Java - Page 1
+GET http://localhost:5000/api/v1/issues/search?q=Java&page=1&per_page=5
+
+### Test 5: Java - Page 2
+GET http://localhost:5000/api/v1/issues/search?q=Java&page=2&per_page=5
+
+
+
+### =========================================
+### DAY 3 - PART 17.4
+### CACHE VERIFICATION TESTS
+### =========================================
+
+### Test 1: First CSS request - expected MISS if not already cached
+GET http://localhost:5000/api/v1/issues/search?q=CSS&page=10&per_page=3
+
+### Test 2: Repeat exact CSS request - expected HIT
+GET http://localhost:5000/api/v1/issues/search?q=CSS&page=10&per_page=3
+
+### Test 3: Change page - expected MISS if not previously cached
+GET http://localhost:5000/api/v1/issues/search?q=CSS&page=11&per_page=3
+
+### Test 4: Change search term - expected MISS if not previously cached
+GET http://localhost:5000/api/v1/issues/search?q=JavaScript&page=10&per_page=3
+
+
+
+
+### =========================================
+### DAY 3 - PART 17.6
+### FAILURE HANDLING TESTS
+### =========================================
+
+### Test 1: Missing search query
+GET http://localhost:5000/api/v1/issues/search
+
+### Test 2: Invalid page number
+GET http://localhost:5000/api/v1/issues/search?q=CSS&page=0
+
+### Test 3: Invalid per_page
+GET http://localhost:5000/api/v1/issues/search?q=CSS&per_page=101
+
+### Test 4: Unknown API route
+GET http://localhost:5000/api/v1/unknown
+
+### Test 5: Invalid JSON body
+POST http://localhost:5000/api/v1/issues/search?q=CSS
+Content-Type: application/json
+
+{
+  "query": "CSS",
