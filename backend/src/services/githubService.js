@@ -214,17 +214,16 @@ async function githubGet(endpoint, queryParams = {}) {
     }
 
     // Validate response structure
-    if (
-        !data ||
-        typeof data !== "object" ||
-        Array.isArray(data)
-    ) {
-        throw createGitHubError(
-            "GitHub returned a malformed response",
-            "GITHUB_INVALID_RESPONSE",
-            502
-        );
-    }
+   if (
+    !data ||
+    typeof data !== "object"
+) {
+    throw createGitHubError(
+        "GitHub returned a malformed response",
+        "GITHUB_INVALID_RESPONSE",
+        502
+    );
+}
 
     const rateLimit = getRateLimitInfo(response.headers);
 

@@ -1,7 +1,9 @@
 
 import * as issueService from "../services/issueService.js";
+import { analyzeContributionFit } from "../services/contributionFitService.js";
+import { rankRecommendedIssues } from "../services/issueRankingService.js";
 
-// Create a consistent request validation error
+
 function createValidationError(message, code) {
     const error = new Error(message);
 
@@ -11,7 +13,6 @@ function createValidationError(message, code) {
     return error;
 }
 
-// Handle GitHub issue search requests
 async function searchIssues(req, res, next) {
     try {
         const {
@@ -20,7 +21,6 @@ async function searchIssues(req, res, next) {
             per_page: perPageParam
         } = req.query;
 
-        // Validate search query
         if (
             typeof q !== "string" ||
             q.trim().length === 0
@@ -31,7 +31,6 @@ async function searchIssues(req, res, next) {
             );
         }
 
-        // Apply default pagination values
         const page = pageParam === undefined
             ? 1
             : Number(pageParam);
@@ -40,7 +39,6 @@ async function searchIssues(req, res, next) {
             ? 20
             : Number(perPageParam);
 
-        // Validate page
         if (
             typeof pageParam === "object" ||
             (
@@ -58,7 +56,6 @@ async function searchIssues(req, res, next) {
             );
         }
 
-        // Validate per_page
         if (
             typeof perPageParam === "object" ||
             (
@@ -77,14 +74,12 @@ async function searchIssues(req, res, next) {
             );
         }
 
-        // Search through the issue service
         const result = await issueService.searchIssues(
             q.trim(),
             page,
             perPage
         );
 
-        // Return successful search results
         return res.status(200).json({
             query: q.trim(),
             totalCount: result.totalCount,
@@ -100,6 +95,126 @@ async function searchIssues(req, res, next) {
     }
 }
 
+async function calculateFitScore(req, res, next) {
+    try {
+        const { userId, issue } = req.body || {};
+
+        if (
+            typeof userId !== "string" ||
+            !userId.trim()
+        ) {
+            throw createValidationError(
+                "A valid userId is required",
+                "INVALID_USER_ID"
+            );
+        }
+
+        if (
+            !issue ||
+            typeof issue !== "object" ||
+            Array.isArray(issue)
+        ) {
+            throw createValidationError(
+                "A valid issue object is required",
+                "INVALID_ISSUE"
+            );
+        }
+
+        if (
+            !Number.isInteger(Number(issue.number)) ||
+            Number(issue.number) < 1
+        ) {
+            throw createValidationError(
+                "A valid issue number is required",
+                "INVALID_ISSUE_NUMBER"
+            );
+        }
+
+        if (
+            typeof issue.title !== "string" ||
+            !issue.title.trim()
+        ) {
+            throw createValidationError(
+                "Issue title is required",
+                "INVALID_ISSUE_TITLE"
+            );
+        }
+
+        const result = await analyzeContributionFit(
+            userId.trim(),
+            issue
+        );
+
+        return res.status(200).json({
+            success: true,
+            ...result
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function rankIssues(req, res, next) {
+    try {
+        const { userId, issues } = req.body || {};
+
+        if (typeof userId !== "string" || !userId.trim()) {
+            throw createValidationError(
+                "A valid userId is required",
+                "INVALID_USER_ID"
+            );
+        }
+
+        if (!Array.isArray(issues)) {
+            throw createValidationError(
+                "Issues must be an array",
+                "INVALID_ISSUES"
+            );
+        }
+
+        if (issues.length === 0 || issues.length > 10) {
+            throw createValidationError(
+                "Provide between 1 and 10 issues",
+                "INVALID_ISSUE_COUNT"
+            );
+        }
+
+        for (const issue of issues) {
+            if (
+                !issue ||
+                typeof issue !== "object" ||
+                Array.isArray(issue) ||
+                !Number.isSafeInteger(issue.number) ||
+                issue.number < 1 ||
+                typeof issue.title !== "string" ||
+                !issue.title.trim()
+            ) {
+                throw createValidationError(
+                    "Each issue requires a valid number and title",
+                    "INVALID_ISSUE"
+                );
+            }
+        }
+
+        const rankedIssues = await rankRecommendedIssues(
+            userId.trim(),
+            issues
+        );
+
+        return res.status(200).json({
+            success: true,
+            userId: userId.trim(),
+            totalRanked: rankedIssues.length,
+            items: rankedIssues
+        });
+    } catch (error) {
+        next(error);
+    }
+}
+
 export {
-    searchIssues
+    searchIssues,
+    calculateFitScore,
+    rankIssues
 };
