@@ -1,8 +1,11 @@
 
 import * as issueService from "../services/issueService.js";
+import {
+    getGitHubIssue,
+    getGitHubIssueComments
+} from "../services/githubService.js";
 import { analyzeContributionFit } from "../services/contributionFitService.js";
 import { rankRecommendedIssues } from "../services/issueRankingService.js";
-
 
 function createValidationError(message, code) {
     const error = new Error(message);
@@ -208,6 +211,138 @@ async function rankIssues(req, res, next) {
             totalRanked: rankedIssues.length,
             items: rankedIssues
         });
+
+    } catch (error) {
+        next(error);
+    }
+}
+
+// =========================================
+// GET ISSUE DETAILS
+// =========================================
+
+async function getIssueDetails(req, res, next) {
+    try {
+        const { owner, repo, issueNumber } = req.params;
+        const { userId } = req.query;
+
+        if (
+            userId !== undefined &&
+            (
+                typeof userId !== "string" ||
+                !userId.trim()
+            )
+        ) {
+            throw createValidationError(
+                "A valid userId is required",
+                "INVALID_USER_ID"
+            );
+        }
+
+        // Fetch issue first so invalid or missing issues
+        // do not trigger unnecessary comment requests.
+        const issueResult = await getGitHubIssue(
+            owner,
+            repo,
+            issueNumber
+        );
+
+        const rawIssue = issueResult.data;
+
+        const commentsResult = await getGitHubIssueComments(
+            owner,
+            repo,
+            issueNumber,
+            1,
+            30
+        );
+
+        const issue = {
+            id: rawIssue.id,
+            number: rawIssue.number,
+            title: rawIssue.title,
+            description: rawIssue.body ?? "",
+            body: rawIssue.body ?? "",
+            state: rawIssue.state,
+            issueUrl: rawIssue.html_url,
+
+            repositoryName: `${owner}/${repo}`,
+            repositoryUrl:
+                rawIssue.repository_url
+                    ? `https://github.com/${owner}/${repo}`
+                    : `https://github.com/${owner}/${repo}`,
+
+            labels: Array.isArray(rawIssue.labels)
+                ? rawIssue.labels.map(label => ({
+                    name: typeof label === "string"
+                        ? label
+                        : label.name,
+                    color: typeof label === "string"
+                        ? null
+                        : label.color ?? null,
+                    description: typeof label === "string"
+                        ? null
+                        : label.description ?? null
+                }))
+                : [],
+
+            author: rawIssue.user
+                ? {
+                    login: rawIssue.user.login,
+                    avatarUrl: rawIssue.user.avatar_url,
+                    profileUrl: rawIssue.user.html_url
+                }
+                : null,
+
+            createdAt: rawIssue.created_at,
+            updatedAt: rawIssue.updated_at,
+            closedAt: rawIssue.closed_at,
+
+            commentsCount: rawIssue.comments ?? 0
+        };
+
+        const comments = commentsResult.data.map(comment => ({
+            id: comment.id,
+            body: comment.body ?? "",
+            url: comment.html_url,
+            author: comment.user
+                ? {
+                    login: comment.user.login,
+                    avatarUrl: comment.user.avatar_url,
+                    profileUrl: comment.user.html_url
+                }
+                : null,
+            createdAt: comment.created_at,
+            updatedAt: comment.updated_at
+        }));
+
+        let recommendation = null;
+
+        if (userId) {
+            recommendation = await analyzeContributionFit(
+                userId.trim(),
+                issue
+            );
+        }
+
+        return res.status(200).json({
+            success: true,
+            issue,
+            comments,
+            commentsPagination: {
+                page: 1,
+                perPage: 30,
+                returned: comments.length,
+                total: issue.commentsCount,
+                hasNextPage: issue.commentsCount > 30
+            },
+            recommendation,
+            rateLimit: {
+                issue: issueResult.rateLimit,
+                comments: commentsResult.rateLimit
+            }
+        });
+
     } catch (error) {
         next(error);
     }
@@ -216,5 +351,6 @@ async function rankIssues(req, res, next) {
 export {
     searchIssues,
     calculateFitScore,
-    rankIssues
+    rankIssues,
+    getIssueDetails
 };

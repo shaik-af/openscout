@@ -6,7 +6,7 @@ import "dotenv/config";
 // =========================================
 
 const GITHUB_API_BASE_URL = "https://api.github.com";
-const GITHUB_API_VERSION = "2026-03-10";
+const GITHUB_API_VERSION = "2022-11-28";
 const REQUEST_TIMEOUT_MS = 10000;
 
 const rateLimitCooldowns = new Map();
@@ -82,28 +82,31 @@ function getRateLimitDelaySeconds(rateLimit) {
 // ERROR CREATION
 // =========================================
 
-function createRateLimitError(rateLimit, delaySeconds, status = 429) {
-    const error = new Error(
-        `GitHub API rate limit exceeded. Retry after ${delaySeconds} seconds.`
+function createGitHubError(message, code, status) {
+    const error = new Error(message);
+    error.code = code;
+    error.status = status;
+    return error;
+}
+
+function createRateLimitError(
+    rateLimit,
+    delaySeconds,
+    status = 429
+) {
+    const error = createGitHubError(
+        `GitHub API rate limit exceeded. Retry after ${delaySeconds} seconds.`,
+        "GITHUB_RATE_LIMITED",
+        429
     );
 
-    error.status = status;
-    error.code = "GITHUB_RATE_LIMITED";
+    error.githubStatus = status;
     error.isRateLimit = true;
     error.rateLimit = rateLimit;
     error.retryAfterSeconds = delaySeconds;
     error.retryAt = new Date(
         Date.now() + delaySeconds * 1000
     ).toISOString();
-
-    return error;
-}
-
-function createGitHubError(message, code, status) {
-    const error = new Error(message);
-
-    error.code = code;
-    error.status = status;
 
     return error;
 }
@@ -172,63 +175,69 @@ async function githubGet(endpoint, queryParams = {}) {
 
     let response;
 
-    // Send request to GitHub
     try {
         response = await fetch(url, {
             method: "GET",
             headers: getGitHubHeaders(),
             signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
         });
-
     } catch (error) {
         if (
             error.name === "TimeoutError" ||
             error.name === "AbortError"
         ) {
             throw createGitHubError(
-                "GitHub request timed out",
+                "GitHub request timed out.",
                 "GITHUB_TIMEOUT",
                 504
             );
         }
 
         throw createGitHubError(
-            "Unable to connect to GitHub",
+            "Unable to connect to GitHub.",
             "GITHUB_UNAVAILABLE",
             503
         );
     }
 
-    // Parse GitHub response
     let data;
 
     try {
         data = await response.json();
-
-    } catch (error) {
+    } catch {
         throw createGitHubError(
-            "GitHub returned invalid JSON",
+            "GitHub returned invalid JSON.",
             "GITHUB_INVALID_RESPONSE",
             502
         );
     }
 
-    // Validate response structure
-   if (
-    !data ||
-    typeof data !== "object"
-) {
-    throw createGitHubError(
-        "GitHub returned a malformed response",
-        "GITHUB_INVALID_RESPONSE",
-        502
-    );
-}
+    // GitHub legitimately returns JSON objects AND arrays.
+    if (
+        data === null ||
+        typeof data !== "object"
+    ) {
+        throw createGitHubError(
+            "GitHub returned a malformed response.",
+            "GITHUB_INVALID_RESPONSE",
+            502
+        );
+    }
 
     const rateLimit = getRateLimitInfo(response.headers);
 
-    // Handle unsuccessful GitHub responses
+    // =========================================
+    // HANDLE GITHUB API ERRORS
+    // =========================================
+
     if (!response.ok) {
+        console.error("GitHub API request failed:", {
+            status: response.status,
+            endpoint: url.pathname,
+            message: data.message,
+            errors: data.errors,
+            rateLimit
+        });
 
         if (
             isRateLimitResponse(
@@ -256,9 +265,48 @@ async function githubGet(endpoint, queryParams = {}) {
             );
         }
 
-        // Do not expose raw GitHub error messages to API users
+        if (response.status === 401) {
+            throw createGitHubError(
+                "GitHub authentication failed. Check your GITHUB_TOKEN.",
+                "GITHUB_AUTH_FAILED",
+                502
+            );
+        }
+
+        if (response.status === 403) {
+            throw createGitHubError(
+                "GitHub denied the request. Check token permissions and API access.",
+                "GITHUB_FORBIDDEN",
+                502
+            );
+        }
+
+        if (response.status === 404) {
+            throw createGitHubError(
+                "GitHub issue or repository not found.",
+                "GITHUB_NOT_FOUND",
+                404
+            );
+        }
+
+        if (response.status === 422) {
+            throw createGitHubError(
+                "GitHub rejected the request parameters.",
+                "GITHUB_INVALID_QUERY",
+                502
+            );
+        }
+
+        if (response.status >= 500) {
+            throw createGitHubError(
+                "GitHub is temporarily unavailable. Try again later.",
+                "GITHUB_SERVER_ERROR",
+                503
+            );
+        }
+
         throw createGitHubError(
-            "GitHub API request was unsuccessful",
+            `GitHub API request failed (HTTP ${response.status}).`,
             "GITHUB_API_ERROR",
             502
         );
@@ -283,21 +331,147 @@ async function searchGitHubIssues(
         typeof searchTerm !== "string" ||
         searchTerm.trim().length === 0
     ) {
-        const error = new Error("A valid search term is required");
-
-        error.status = 400;
-        error.code = "INVALID_SEARCH_QUERY";
-
-        throw error;
+        throw createGitHubError(
+            "A valid search term is required.",
+            "INVALID_SEARCH_QUERY",
+            400
+        );
     }
 
-    const query = `${searchTerm.trim()} is:issue is:open`;
+    const query = searchTerm.trim();
 
-    const result = await githubGet("/search/issues", {
+    return githubGet("/search/issues", {
         q: query,
         page,
         per_page: perPage
     });
+}
+
+// =========================================
+// ISSUE DETAILS VALIDATION
+// =========================================
+
+function validateIssueLocation(owner, repo, issueNumber) {
+    const validOwner =
+        typeof owner === "string" &&
+        /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/.test(owner) &&
+        !owner.endsWith("-");
+
+    const validRepo =
+        typeof repo === "string" &&
+        /^[A-Za-z0-9._-]{1,100}$/.test(repo) &&
+        repo !== "." &&
+        repo !== "..";
+
+    const number = Number(issueNumber);
+
+    const validNumber =
+        /^\d+$/.test(String(issueNumber)) &&
+        Number.isSafeInteger(number) &&
+        number > 0;
+
+    if (!validOwner || !validRepo || !validNumber) {
+        throw createGitHubError(
+            "A valid repository owner, name, and issue number are required.",
+            "INVALID_ISSUE_LOCATION",
+            400
+        );
+    }
+
+    return {
+        owner,
+        repo,
+        issueNumber: number
+    };
+}
+
+// =========================================
+// FETCH SPECIFIC ISSUE
+// =========================================
+
+async function getGitHubIssue(owner, repo, issueNumber) {
+    const location = validateIssueLocation(
+        owner,
+        repo,
+        issueNumber
+    );
+
+    const endpoint =
+        `/repos/${location.owner}/${location.repo}/issues/${location.issueNumber}`;
+
+    const result = await githubGet(endpoint);
+
+    if (
+        Array.isArray(result.data) ||
+        !result.data ||
+        typeof result.data.number !== "number" ||
+        typeof result.data.title !== "string"
+    ) {
+        throw createGitHubError(
+            "GitHub returned invalid issue details.",
+            "GITHUB_INVALID_RESPONSE",
+            502
+        );
+    }
+
+    // GitHub's issue endpoint also returns pull requests.
+    if (result.data.pull_request) {
+        throw createGitHubError(
+            "The requested number belongs to a pull request, not an issue.",
+            "GITHUB_NOT_AN_ISSUE",
+            404
+        );
+    }
+
+    return result;
+}
+
+// =========================================
+// FETCH ISSUE COMMENTS
+// =========================================
+
+async function getGitHubIssueComments(
+    owner,
+    repo,
+    issueNumber,
+    page = 1,
+    perPage = 30
+) {
+    const location = validateIssueLocation(
+        owner,
+        repo,
+        issueNumber
+    );
+
+    if (
+        !Number.isSafeInteger(page) ||
+        page < 1 ||
+        !Number.isSafeInteger(perPage) ||
+        perPage < 1 ||
+        perPage > 100
+    ) {
+        throw createGitHubError(
+            "Invalid comments pagination.",
+            "INVALID_COMMENTS_PAGINATION",
+            400
+        );
+    }
+
+    const endpoint =
+        `/repos/${location.owner}/${location.repo}/issues/${location.issueNumber}/comments`;
+
+    const result = await githubGet(endpoint, {
+        page,
+        per_page: perPage
+    });
+
+    if (!Array.isArray(result.data)) {
+        throw createGitHubError(
+            "GitHub returned invalid issue comments.",
+            "GITHUB_INVALID_RESPONSE",
+            502
+        );
+    }
 
     return result;
 }
@@ -305,5 +479,7 @@ async function searchGitHubIssues(
 export {
     githubGet,
     searchGitHubIssues,
+    getGitHubIssue,
+    getGitHubIssueComments,
     GITHUB_API_BASE_URL
 };

@@ -50,24 +50,51 @@ async function rankRecommendedIssues(userId, issues) {
         throw new Error("Issues must be an array");
     }
 
-    const rankedIssues = await Promise.all(
-        issues.map(async (issue) => {
-            const result = await analyzeContributionFit(
-                userId.trim(),
-                issue
+    const normalizedUserId = userId.trim();
+
+    const results = await Promise.allSettled(
+        issues.map(issue =>
+            analyzeContributionFit(normalizedUserId, issue)
+        )
+    );
+
+    const rankedIssues = results.map((result, index) => {
+        const issue = issues[index];
+
+        if (result.status === "rejected") {
+            console.warn(
+                "Contribution fit analysis failed:",
+                {
+                    issueId: issue?.id,
+                    message: result.reason?.message ?? "Unknown error"
+                }
             );
 
+            // Keep the issue visible without inventing a fit score.
             return {
                 issue: { ...issue },
-                fitScore: result.fitScore,
-                difficulty: result.analysis?.difficulty?.difficulty ?? null,
-                evidenceCoverage: result.evidenceCoverage,
-                confidence: result.confidence,
-                explanation: result.explanation,
-                breakdown: result.breakdown
+                fitScore: null,
+                difficulty: null,
+                evidenceCoverage: 0,
+                confidence: "Low",
+                explanation: null,
+                breakdown: null
             };
-        })
-    );
+        }
+
+        const analysis = result.value;
+
+        return {
+            issue: { ...issue },
+            fitScore: analysis.fitScore,
+            difficulty:
+                analysis.analysis?.difficulty?.difficulty ?? null,
+            evidenceCoverage: analysis.evidenceCoverage,
+            confidence: analysis.confidence,
+            explanation: analysis.explanation,
+            breakdown: analysis.breakdown
+        };
+    });
 
     rankedIssues.sort(compareRankedIssues);
 

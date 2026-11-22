@@ -74,3 +74,16 @@ select {
     min-height: 100%;
   }
 }
+
+/* DAY 5: Allow dashboard and issue details to scroll */
+
+@media (min-width: 701px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}

@@ -1,0 +1,53 @@
+
+/* PART 8 — CONTRIBUTION FIT */
+
+.issue-fit-detail-panel {
+  margin-top: 20px;
+}
+
+.issue-fit-detail-panel h3 {
+  margin: 24px 0 12px;
+  font-size: 16px;
+}
+
+.issue-fit-breakdown {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.issue-fit-breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.issue-fit-breakdown-row strong {
+  color: #a5b4fc;
+}
+
+.issue-fit-detail-panel .issue-fit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.issue-open-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #84cc16;
+  color: #111827;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.issue-open-button:hover {
+  background: #a3e635;
+}

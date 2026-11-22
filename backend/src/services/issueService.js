@@ -1,4 +1,4 @@
-
+﻿
 import { searchGitHubIssues } from "./githubService.js";
 import { franc } from "franc";
 
@@ -259,19 +259,160 @@ function removeDuplicateIssues(issues) {
 // ENGLISH LANGUAGE DETECTION
 // =========================================
 
-function isEnglishIssue(issue) {
-    const text = `${issue.title ?? ""} ${issue.body ?? ""}`
+function cleanLanguageText(value) {
+    if (typeof value !== "string") {
+        return "";
+    }
+
+    return value
+        // Remove fenced code blocks.
         .replace(/```[\s\S]*?```/g, " ")
+
+        // Remove inline code.
         .replace(/`[^`]*`/g, " ")
-        .replace(/https?:\/\/\S+/g, " ")
+
+        // Remove URLs.
+        .replace(/https?:\/\/\S+/gi, " ")
+
+        // Remove HTML tags.
+        .replace(/<[^>]*>/g, " ")
+
+        // Remove Markdown images.
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+
+        // Preserve Markdown link labels.
+        .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+
+        // Remove common Markdown formatting.
+        .replace(/[#*_~>|]/g, " ")
+
+        // Remove numbers and punctuation.
+        .replace(/[0-9{}()[\];=\\/]/g, " ")
+
         .replace(/\s+/g, " ")
         .trim();
+}
 
-    if (text.length < 30) {
+function hasPredominantlyCjkText(text) {
+    const eastAsian = (
+        text.match(
+            /[\u3400-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/g
+        ) || []
+    ).length;
+
+    const latin = (
+        text.match(/[A-Za-z]/g) || []
+    ).length;
+
+    return eastAsian >= 4 && eastAsian > latin * 0.3;
+}
+
+function detectLanguage(text) {
+    const cleaned = cleanLanguageText(text);
+
+    if (cleaned.length < 20) {
+        return "und";
+    }
+
+    return franc(cleaned, {
+        minLength: 20,
+        only: [
+            "eng",
+            "fra",
+            "spa",
+            "deu",
+            "por",
+            "ita",
+            "nld",
+            "rus",
+            "pol",
+            "tur",
+            "ron",
+            "hun",
+            "ces",
+            "swe",
+            "dan",
+            "nor",
+            "fin",
+            "vie",
+            "ind",
+            "jpn",
+            "kor",
+            "cmn"
+        ]
+    });
+}
+
+function isEnglishIssue(issue) {
+    if (
+        !issue ||
+        typeof issue !== "object" ||
+        Array.isArray(issue)
+    ) {
         return false;
     }
 
-    return franc(text, { minLength: 10 }) === "eng";
+    const title = cleanLanguageText(issue.title);
+
+    const description = cleanLanguageText(
+        issue.description ?? issue.body
+    );
+
+    const combined = `${title} ${description}`.trim();
+
+    if (!combined) {
+        return false;
+    }
+
+    // Reject predominantly Chinese, Japanese, or Korean text.
+    if (
+        hasPredominantlyCjkText(title) ||
+        hasPredominantlyCjkText(description)
+    ) {
+        return false;
+    }
+
+    const titleLanguage = detectLanguage(title);
+    const descriptionLanguage = detectLanguage(description);
+
+    // Strong signal: a sufficiently long title is clearly
+    // written in another language.
+    if (
+        title.length >= 45 &&
+        titleLanguage !== "eng" &&
+        titleLanguage !== "und"
+    ) {
+        return false;
+    }
+
+    // Strong signal: a substantial description is
+    // written in another language.
+    if (
+        description.length >= 100 &&
+        descriptionLanguage !== "eng" &&
+        descriptionLanguage !== "und"
+    ) {
+        return false;
+    }
+
+    const combinedLanguage = detectLanguage(combined);
+
+    // Accept English when the combined text is English.
+    if (combinedLanguage === "eng") {
+        return true;
+    }
+
+    // Accept short technical issues when the title is
+    // recognized as English and the description is
+    // too short for reliable classification.
+    if (
+        titleLanguage === "eng" &&
+        description.length < 100
+    ) {
+        return true;
+    }
+
+    return false;
 }
 
 // =========================================
@@ -279,7 +420,6 @@ function isEnglishIssue(issue) {
 // =========================================
 
 async function searchIssues(searchTerm, page = 1, perPage = 20) {
-
     const normalizedSearchTerm = searchTerm.trim().toLowerCase();
 
     const cacheKey = JSON.stringify({
@@ -288,7 +428,6 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
         perPage
     });
 
-    // Check cache
     const cachedResults = getCachedResults(cacheKey);
 
     if (cachedResults) {
@@ -298,14 +437,12 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
         };
     }
 
-    // Fetch fresh results from GitHub
     const result = await searchGitHubIssues(
         searchTerm,
         page,
         perPage
     );
 
-    // Validate GitHub search response structure
     if (
         !result ||
         !result.data ||
@@ -325,17 +462,19 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
         throw error;
     }
 
-    // Filter valid issues
-    const validIssues = result.data.items.filter(isValidOpenIssue);
+    const validIssues = result.data.items.filter(
+        isValidOpenIssue
+    );
 
-    // Remove duplicates
     const uniqueIssues = removeDuplicateIssues(validIssues);
 
-    // Keep English issues
-    const englishIssues = uniqueIssues.filter(isEnglishIssue);
+    const englishIssues = uniqueIssues.filter(
+        isEnglishIssue
+    );
 
-    // Normalize issues
-    const normalizedIssues = englishIssues.map(normalizeIssue);
+    const normalizedIssues = englishIssues.map(
+        normalizeIssue
+    );
 
     const responseData = {
         totalCount: result.data.total_count,
@@ -345,7 +484,6 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
         rateLimit: result.rateLimit
     };
 
-    // Cache only valid successful responses
     setCachedResults(cacheKey, responseData);
 
     return {
@@ -357,5 +495,6 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
 export {
     searchIssues,
     normalizeIssue,
-    removeDuplicateIssues
+    removeDuplicateIssues,
+    isEnglishIssue
 };
