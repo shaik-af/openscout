@@ -1,71 +1,104 @@
 ﻿
 export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || '/api/v1'
+    import.meta.env.VITE_API_BASE_URL || "/api/v1";
 
 function getErrorMessage(data, status) {
-  const error = data?.error
+    const error = data?.error;
 
-  if (typeof error === 'string' && error.trim()) {
-    return error
-  }
-
-  if (error && typeof error === 'object') {
-    if (typeof error.message === 'string' && error.message.trim()) {
-      return error.message
+    if (typeof error === "string" && error.trim()) {
+        return error;
     }
 
-    if (typeof error.code === 'string' && error.code.trim()) {
-      return error.code
+    if (error && typeof error === "object") {
+        if (
+            typeof error.message === "string" &&
+            error.message.trim()
+        ) {
+            return error.message;
+        }
+
+        if (
+            typeof error.code === "string" &&
+            error.code.trim()
+        ) {
+            return error.code;
+        }
     }
-  }
 
-  if (typeof data?.message === 'string' && data.message.trim()) {
-    return data.message
-  }
+    if (
+        typeof data?.message === "string" &&
+        data.message.trim()
+    ) {
+        return data.message;
+    }
 
-  return `Request failed: ${status}`
+    return `Request failed: ${status}`;
 }
 
 export async function apiRequest(path, options = {}) {
-  let response
+    let response;
 
-  try {
-    response = await fetch(`${API_BASE_URL}${path}`, options)
-  } catch {
-    throw new Error(
-      'Cannot connect to the backend. Check that the backend server is running.'
-    )
-  }
-
-  const contentType = response.headers.get('content-type') || ''
-
-  let data = null
-
-  if (contentType.includes('application/json')) {
     try {
-      data = await response.json()
-    } catch {
-      throw new Error('The server returned invalid JSON.')
+        response = await fetch(
+            `${API_BASE_URL}${path}`,
+            options
+        );
+    } catch (error) {
+        if (
+            error?.name === "AbortError" ||
+            options.signal?.aborted
+        ) {
+            throw error;
+        }
+
+        throw new Error(
+            "Cannot connect to the backend. Check that the backend server is running.",
+            { cause: error }
+        );
     }
-  }
 
-  if (!response.ok) {
-    const error = new Error(
-      getErrorMessage(data, response.status)
-    )
+    const contentType =
+        response.headers.get("content-type") || "";
 
-    error.status = response.status
+    let data = null;
 
-    if (typeof data?.error?.code === 'string') {
-      error.code = data.error.code
+    if (contentType.includes("application/json")) {
+        try {
+            data = await response.json();
+        } catch (error) {
+            if (
+                error?.name === "AbortError" ||
+                options.signal?.aborted
+            ) {
+                throw error;
+            }
+
+            throw new Error(
+                "The server returned invalid JSON.",
+                { cause: error }
+            );
+        }
     }
 
-    throw error
-  }
+    if (!response.ok) {
+        const error = new Error(
+            getErrorMessage(data, response.status)
+        );
 
-  if (!data) {
-    throw new Error('The server returned an unexpected response.')
-  }
+        error.status = response.status;
 
-  return data
+        if (typeof data?.error?.code === "string") {
+            error.code = data.error.code;
+        }
+
+        throw error;
+    }
+
+    if (!data) {
+        throw new Error(
+            "The server returned an unexpected response."
+        );
+    }
+
+    return data;
 }

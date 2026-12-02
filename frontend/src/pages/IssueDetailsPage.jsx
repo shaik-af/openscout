@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
@@ -6,6 +6,7 @@ import remarkGfm from "remark-gfm";
 
 import { apiRequest } from "../services/api.js";
 import { getClientId } from "../clientId.js";
+import IntelliAnalysisButton from "../components/IntelliAnalysisButton.jsx";
 import "./IssueDetailsPage.css";
 
 function formatDate(value) {
@@ -123,6 +124,18 @@ function FitBreakdown({ breakdown }) {
           <div className="issue-fit-breakdown-row" key={key}>
             <span>{readableLabel(key)}</span>
             <strong>{formatMetric(score)}</strong>
+
+            <div
+              className="issue-fit-progress"
+              aria-hidden="true"
+            >
+              <span
+                className="issue-fit-progress-fill"
+                style={{
+                  width: `${Math.max(0, Math.min(100, score))}%`
+                }}
+              />
+            </div>
           </div>
         );
       })}
@@ -155,6 +168,16 @@ function FitExplanation({ explanation }) {
 }
 
 export default function IssueDetailsPage() {
+  const { owner, repo, number } = useParams();
+
+  return (
+    <IssueDetailsContent
+      key={JSON.stringify([owner, repo, number])}
+    />
+  );
+}
+
+function IssueDetailsContent() {
   const { owner, repo, number } = useParams();
   const navigate = useNavigate();
 
@@ -241,7 +264,7 @@ export default function IssueDetailsPage() {
           <h2>Loading issue details...</h2>
           <p>
             Fetching the issue, discussion, and
-            personalized analysis.
+            personalized contribution fit.
           </p>
         </div>
       )}
@@ -307,16 +330,22 @@ export default function IssueDetailsPage() {
               </span>
             </div>
 
-            <div className="issue-details-actions">
-              {openIssueUrl && (
-                <a
-                  href={openIssueUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Open Issue ↗
-                </a>
-              )}
+
+                      <div className="issue-details-actions">
+                {openIssueUrl ? (
+                  <a
+                    className="issue-open-button"
+                    href={openIssueUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open Issue ↗
+                  </a>
+                ) : (
+                  <p className="issue-muted">
+                    Verified GitHub issue link unavailable.
+                  </p>
+                )}
             </div>
           </header>
 
@@ -466,20 +495,7 @@ export default function IssueDetailsPage() {
                   </p>
                 )}
 
-                {openIssueUrl ? (
-                  <a
-                    className="issue-open-button"
-                    href={openIssueUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Open Issue ↗
-                  </a>
-                ) : (
-                  <p className="issue-muted">
-                    Verified GitHub issue link unavailable.
-                  </p>
-                )}
+
               </section>
             </div>
 
@@ -516,10 +532,28 @@ export default function IssueDetailsPage() {
                   </p>
                 )}
               </section>
+              {details.issue.state === "open" ? (
+                <IntelliAnalysisButton
+                  key={JSON.stringify([owner, repo, number])}
+                  owner={owner}
+                  repo={repo}
+                  number={number}
+                />
+              ) : (
+                <section className="issue-details-panel">
+                  <h2>Contribution unavailable</h2>
+                  <p className="issue-muted">
+                    This issue is closed. Discover another open
+                    issue to continue contributing.
+                  </p>
+                </section>
+              )}
             </aside>
           </div>
         </>
       )}
-    </main>
+
+        <div id="intelli-analysis-report-root" />
+</main>
   );
 }

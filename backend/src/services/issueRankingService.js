@@ -52,14 +52,18 @@ async function rankRecommendedIssues(userId, issues) {
 
     const normalizedUserId = userId.trim();
 
+    const eligibleIssues = issues.filter(
+        issue => issue && issue.state !== "closed"
+    );
+
     const results = await Promise.allSettled(
-        issues.map(issue =>
+        eligibleIssues.map(issue =>
             analyzeContributionFit(normalizedUserId, issue)
         )
     );
 
     const rankedIssues = results.map((result, index) => {
-        const issue = issues[index];
+        const issue = eligibleIssues[index];
 
         if (result.status === "rejected") {
             console.warn(

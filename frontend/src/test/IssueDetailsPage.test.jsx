@@ -492,7 +492,8 @@ describe("OpenScout IssueDetailsPage", () => {
         name: /Open Issue/,
       });
 
-    expect(links).toHaveLength(2);
+    expect(links).toHaveLength(1);
+    expect(links[0].closest("header")).not.toBeNull();
 
     for (const link of links) {
       expect(link).toHaveAttribute(
@@ -660,4 +661,246 @@ describe("OpenScout IssueDetailsPage", () => {
       })
     ).toBeInTheDocument();
   });
+});
+
+
+describe("Issue details Intelli Analysis integration", () => {
+
+    const analysisResponse = {
+        analysisMethod: "deterministic-evidence-based",
+
+        recommendation: {
+            label: "Recommended with preparation"
+        },
+
+        suggestedApproach: {
+            steps: []
+        }
+    };
+
+    it("renders the Intelli Analysis button", async () => {
+        renderPage();
+
+        expect(
+            await screen.findByRole("button", {
+                name: "Intelli Analysis"
+            })
+        ).toBeInTheDocument();
+    });
+
+    it("opening an issue does not trigger Intelli Analysis", async () => {
+        renderPage();
+
+        await screen.findByRole("button", {
+            name: "Intelli Analysis"
+        });
+
+        expect(apiRequest).toHaveBeenCalledTimes(1);
+
+        expect(apiRequest).toHaveBeenCalledWith(
+            "/issues/openscout/demo/42?userId=test-user-123"
+        );
+
+        const analysisCalls =
+            apiRequest.mock.calls.filter(
+                ([path]) => path.endsWith("/analysis")
+            );
+
+        expect(analysisCalls).toHaveLength(0);
+    });
+
+    it("clicking the button sends the analysis POST request", async () => {
+        apiRequest
+            .mockResolvedValueOnce(makeDetails())
+            .mockResolvedValueOnce(analysisResponse);
+
+        const user = userEvent.setup();
+
+        renderPage();
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Intelli Analysis"
+            })
+        );
+
+        expect(apiRequest).toHaveBeenCalledTimes(2);
+
+        expect(apiRequest).toHaveBeenLastCalledWith(
+            "/issues/openscout/demo/42/analysis",
+            expect.objectContaining({
+                method: "POST",
+
+                body: JSON.stringify({
+                    userId: "test-user-123"
+                }),
+
+                signal: expect.any(AbortSignal)
+            })
+        );
+    });
+
+    it("displays successful analysis without removing Contribution Fit", async () => {
+        apiRequest
+            .mockResolvedValueOnce(makeDetails())
+            .mockResolvedValueOnce(analysisResponse);
+
+        const user = userEvent.setup();
+
+        renderPage();
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Intelli Analysis"
+            })
+        );
+
+        expect(
+            await screen.findByText(
+                "Intelli Analysis completed."
+            )
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByRole("heading", {
+                name: "Contribution Fit"
+            })
+        ).toBeInTheDocument();
+
+        expect(
+            document.querySelector(".issue-fit-score")
+        ).toHaveTextContent("93");
+    });
+
+    it("analysis failure does not remove issue details", async () => {
+        apiRequest
+            .mockResolvedValueOnce(makeDetails())
+            .mockRejectedValueOnce(
+                new Error("Analysis temporarily unavailable")
+            );
+
+        const user = userEvent.setup();
+
+        renderPage();
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Intelli Analysis"
+            })
+        );
+
+        expect(
+            await screen.findByRole("alert")
+        ).toHaveTextContent(
+            "Analysis temporarily unavailable"
+        );
+
+        expect(
+            screen.getByRole("heading", {
+                name: "Fix authentication bug"
+            })
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByRole("heading", {
+                name: "Contribution Fit"
+            })
+        ).toBeInTheDocument();
+    });
+
+    it("retries analysis without refetching issue details", async () => {
+        apiRequest
+            .mockResolvedValueOnce(makeDetails())
+            .mockRejectedValueOnce(
+                new Error("Temporary failure")
+            )
+            .mockResolvedValueOnce(analysisResponse);
+
+        const user = userEvent.setup();
+
+        renderPage();
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Intelli Analysis"
+            })
+        );
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Retry Intelli Analysis"
+            })
+        );
+
+        expect(
+            await screen.findByText(
+                "Intelli Analysis completed."
+            )
+        ).toBeInTheDocument();
+
+        const analysisCalls =
+            apiRequest.mock.calls.filter(
+                ([path]) => path.endsWith("/analysis")
+            );
+
+        const issueCalls =
+            apiRequest.mock.calls.filter(
+                ([path]) => !path.endsWith("/analysis")
+            );
+
+        expect(analysisCalls).toHaveLength(2);
+
+        expect(issueCalls).toHaveLength(1);
+    });
+
+    it("does not trigger analysis when issue details fail", async () => {
+        apiRequest.mockRejectedValue(
+            new Error("Unable to retrieve issue")
+        );
+
+        renderPage();
+
+        await screen.findByRole("alert");
+
+        expect(
+            screen.queryByRole("button", {
+                name: "Intelli Analysis"
+            })
+        ).not.toBeInTheDocument();
+
+        expect(apiRequest).toHaveBeenCalledTimes(1);
+    });
+
+    it("cancels pending analysis when leaving the issue page", async () => {
+        apiRequest
+            .mockResolvedValueOnce(makeDetails())
+            .mockImplementationOnce(
+                () => new Promise(() => {})
+            );
+
+        const user = userEvent.setup();
+
+        renderPage();
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Intelli Analysis"
+            })
+        );
+
+        const signal =
+            apiRequest.mock.calls[1][1].signal;
+
+        await user.click(
+            screen.getByRole("button", {
+                name: /Back/
+            })
+        );
+
+        await screen.findByRole("heading", {
+            name: "Discover Dashboard"
+        });
+
+        expect(signal.aborted).toBe(true);
+    });
 });

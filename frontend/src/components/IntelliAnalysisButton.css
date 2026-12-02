@@ -1,0 +1,157 @@
+
+.intelli-analysis-panel {
+    margin-top: 0;
+    padding: 24px;
+    background: linear-gradient(145deg, #20291b, #191c19);
+    border: 1px solid #465c34;
+    border-radius: 14px;
+}
+
+.intelli-analysis-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    color: #bef264;
+    font-size: 19px;
+}
+
+.intelli-analysis-panel h2::before {
+    content: "✦";
+    color: #a3e635;
+    font-size: 22px;
+}
+
+.intelli-analysis-description {
+    margin: 0 0 18px;
+    color: #c5d0c5;
+    font-size: 14px;
+    line-height: 1.75;
+}
+
+.intelli-analysis-note {
+    margin: 16px 0;
+    color: #a0aaa0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.intelli-analysis-features {
+    display: grid;
+    gap: 12px;
+    margin: 18px 0;
+    padding: 16px 0;
+    border-top: 1px solid #394636;
+    border-bottom: 1px solid #394636;
+    list-style: none;
+}
+
+.intelli-analysis-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #c5d0c5;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.intelli-analysis-features li::before {
+    content: "✓";
+    color: #a3e635;
+    font-weight: 700;
+}
+
+.intelli-analysis-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #a3e635;
+    color: #14200b;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background 150ms ease;
+}
+
+.intelli-analysis-button:hover:not(:disabled) {
+    background: #bef264;
+}
+
+.intelli-analysis-button:focus-visible {
+    outline: 3px solid #bef264;
+    outline-offset: 4px;
+}
+
+.intelli-analysis-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.intelli-analysis-status,
+.intelli-analysis-error,
+.intelli-analysis-success {
+    margin-top: 18px;
+    padding: 16px;
+    border: 1px solid;
+    border-radius: 9px;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.intelli-analysis-status {
+    background: #26351e;
+    border-color: #536b32;
+    color: #d9f99d;
+}
+
+.intelli-analysis-error {
+    background: #321b1b;
+    border-color: #713333;
+    color: #fecaca;
+}
+
+.intelli-analysis-success {
+    background: #20351e;
+    border-color: #426d36;
+    color: #bef264;
+}
+
+.intelli-analysis-status p,
+.intelli-analysis-error p,
+.intelli-analysis-success p {
+    margin: 8px 0 0;
+}
+
+.intelli-analysis-spinner {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    border: 2px solid rgba(20, 32, 11, 0.25);
+    border-top-color: #14200b;
+    border-radius: 50%;
+    animation: intelli-analysis-spin 800ms linear infinite;
+}
+
+@keyframes intelli-analysis-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .intelli-analysis-spinner {
+        animation: none;
+    }
+
+    .intelli-analysis-button {
+        transition: none;
+    }
+}

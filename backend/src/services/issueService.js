@@ -1,4 +1,4 @@
-﻿
+
 import { searchGitHubIssues } from "./githubService.js";
 import { franc } from "franc";
 
@@ -433,6 +433,9 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
     if (cachedResults) {
         return {
             ...cachedResults,
+            items: cachedResults.items.filter(
+                issue => issue.state === "open"
+            ),
             cacheStatus: "HIT"
         };
     }

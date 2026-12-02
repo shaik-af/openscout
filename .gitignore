@@ -4,3 +4,10 @@ node_modules/
 !.env.example
 dist/
 .DS_Store
+coverage/
+logs/
+*.log
+*-backup.json
+*.pem
+*.key
+*.pfx

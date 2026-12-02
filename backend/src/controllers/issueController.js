@@ -318,7 +318,7 @@ async function getIssueDetails(req, res, next) {
 
         let recommendation = null;
 
-        if (userId) {
+        if (userId && issue.state === "open") {
             recommendation = await analyzeContributionFit(
                 userId.trim(),
                 issue
