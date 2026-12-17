@@ -1,38 +1,53 @@
-﻿import { NavLink, Outlet } from 'react-router-dom'
-import './AppLayout.css'
+﻿import { NavLink, Outlet } from "react-router-dom";
+import "./AppLayout.css";
+
+function getNavClass({ isActive }) {
+    return isActive
+        ? "app-nav-link active"
+        : "app-nav-link";
+}
 
 export default function AppLayout() {
-  return (
-    <div className="app-shell">
-      <header className="app-header">
-        <NavLink to="/discover" className="app-brand">
-          OpenScout
-        </NavLink>
+    return (
+        <div className="app-shell">
+            <header className="app-header">
+                <NavLink
+                    to="/discover"
+                    className="app-brand"
+                >
+                    OpenScout
+                </NavLink>
 
-        <nav className="app-navigation" aria-label="Main navigation">
-          <NavLink
-            to="/discover"
-            className={({ isActive }) =>
-              isActive ? 'app-nav-link active' : 'app-nav-link'
-            }
-          >
-            Discover
-          </NavLink>
+                <nav
+                    className="app-navigation"
+                    aria-label="Main navigation"
+                >
+                    <NavLink
+                        to="/discover"
+                        className={getNavClass}
+                    >
+                        Discover
+                    </NavLink>
 
-          <NavLink
-            to="/profile"
-            className={({ isActive }) =>
-              isActive ? 'app-nav-link active' : 'app-nav-link'
-            }
-          >
-            Profile
-          </NavLink>
-        </nav>
-      </header>
+                    <NavLink
+                        to="/contributions"
+                        className={getNavClass}
+                    >
+                        My Contributions
+                    </NavLink>
 
-      <main className="app-content">
-        <Outlet />
-      </main>
-    </div>
-  )
+                    <NavLink
+                        to="/profile"
+                        className={getNavClass}
+                    >
+                        Profile
+                    </NavLink>
+                </nav>
+            </header>
+
+            <main className="app-content">
+                <Outlet />
+            </main>
+        </div>
+    );
 }

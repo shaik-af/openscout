@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import { apiRequest } from "../services/api.js";
 import { getClientId } from "../clientId.js";
 import IntelliAnalysisButton from "../components/IntelliAnalysisButton.jsx";
+import TrackIssueButton from "../components/TrackIssueButton.jsx";
 import "./IssueDetailsPage.css";
 
 function formatDate(value) {
@@ -331,22 +332,29 @@ function IssueDetailsContent() {
             </div>
 
 
-                      <div className="issue-details-actions">
-                {openIssueUrl ? (
-                  <a
-                    className="issue-open-button"
-                    href={openIssueUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+             <div className="issue-details-actions">
+               {openIssueUrl ? (
+                 <a
+                  className="issue-open-button"
+                  href={openIssueUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >
-                    Open Issue ↗
+                  Open Issue ↗
                   </a>
-                ) : (
-                  <p className="issue-muted">
-                    Verified GitHub issue link unavailable.
-                  </p>
+              ) : (
+                <p className="issue-muted">
+               Verified GitHub issue link unavailable.
+               </p>
                 )}
-            </div>
+
+              {openIssueUrl && (
+                <TrackIssueButton
+               key={details.issue.id}
+              issue={details.issue}
+          />
+              )}
+              </div>
           </header>
 
           <div className="issue-details-layout">

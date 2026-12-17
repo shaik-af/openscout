@@ -1,57 +1,79 @@
 ﻿.app-shell {
-  min-height: 100vh;
-  background: var(--page-bg, #100f0f);
-  color: var(--text-main, #fff8f8);
+    min-height: 100vh;
+    background: var(--page-bg, #100f0f);
+    color: var(--text-main, #fff8f8);
 }
 
 .app-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  padding: 18px 32px;
-  border-bottom: 1px solid var(--border, #575353);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--border, #575353);
 }
 
 .app-brand {
-  color: var(--primary, #85cd3c);
-  font-size: 22px;
-  font-weight: 800;
-  text-decoration: none;
+    color: var(--primary, #85cd3c);
+    font-size: 22px;
+    font-weight: 800;
+    text-decoration: none;
 }
 
 .app-navigation {
-  display: flex;
-  gap: 20px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
 }
 
 .app-nav-link {
-  color: var(--text-muted, #9ca3af);
-  text-decoration: none;
-  font-weight: 600;
+    color: var(--text-muted, #9ca3af);
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
 }
 
 .app-nav-link.active,
 .app-nav-link:hover {
-  color: var(--primary, #85cd3c);
+    color: var(--primary, #85cd3c);
 }
 
 .app-content {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 32px;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 32px;
 }
 
 @media (max-width: 700px) {
-  .app-header {
-    padding: 16px;
-  }
+    .app-header {
+        padding: 16px;
+    }
 
-  .app-content {
-    padding: 20px 16px;
-  }
+    .app-content {
+        padding: 20px 16px;
+    }
 
-  .app-navigation {
-    gap: 12px;
-  }
+    .app-navigation {
+        gap: 12px;
+    }
+
+    .app-nav-link {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .app-navigation {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
 }

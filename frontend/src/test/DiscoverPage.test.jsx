@@ -1,42 +1,28 @@
-
-import {
-    beforeEach,
-    describe,
-    expect,
-    it,
-    vi
-} from "vitest";
-
-import {
-    render,
-    screen,
-    waitFor
-} from "@testing-library/react";
-
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-
 import DiscoverPage from "../pages/DiscoverPage.jsx";
 import { fetchRecommendations } from "../services/recommendationApi.js";
 import { searchGitHubIssues } from "../services/searchApi.js";
 
-vi.mock("../services/recommendationApi.js", () => ({
-    fetchRecommendations: vi.fn()
+vi.mock("../services/recommendationApi.js", () => ({ fetchRecommendations: vi.fn() }));
+vi.mock("../services/searchApi.js", () => ({ searchGitHubIssues: vi.fn() }));
+
+vi.mock("../components/TrackIssueButton.jsx", () => ({
+    default: () => null
 }));
 
-vi.mock("../services/searchApi.js", () => ({
-    searchGitHubIssues: vi.fn()
-}));
-
-function makeIssue(id, title = `Test issue ${id}`) {
+function makeIssue(id) {
     return {
         issue: {
             id,
             number: id,
-            title,
-            description: "A useful open-source contribution.",
-            repositoryName: "openscout/example",
-            labels: ["good first issue"],
+            title: `Test issue ${id}`,
+            repositoryName: "open-source/demo",
+            description: "Test issue description",
+            issueUrl: `https://github.com/open-source/demo/issues/${id}`,
+            labels: [],
             updatedAt: "2026-01-15T10:00:00Z"
         },
         fitScore: 90,

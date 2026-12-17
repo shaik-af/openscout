@@ -1,8 +1,12 @@
-
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import IssueCard from "../components/IssueCard.jsx";
+
+
+vi.mock("../components/TrackIssueButton.jsx", () => ({
+    default: () => null
+}));
 
 const sampleRecommendation = {
     issue: {

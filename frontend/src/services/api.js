@@ -87,8 +87,17 @@ export async function apiRequest(path, options = {}) {
 
         error.status = response.status;
 
-        if (typeof data?.error?.code === "string") {
-            error.code = data.error.code;
+        const code = data?.code ?? data?.error?.code;
+
+        if (typeof code === "string") {
+            error.code = code;
+        }
+
+        const details =
+            data?.details ?? data?.error?.details;
+
+        if (Array.isArray(details)) {
+            error.details = details;
         }
 
         throw error;

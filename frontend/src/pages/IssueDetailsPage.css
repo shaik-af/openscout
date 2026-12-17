@@ -672,3 +672,30 @@ main:has(#intelli-analysis-report-root)
 }
 
 /* END PART 10 WIDE LAYOUT */
+
+
+/* ========================================
+   CONTRIBUTION TRACKING ACTION
+   ======================================== */
+
+.issue-details-header .issue-details-actions {
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.issue-details-actions .track-issue-button {
+    min-height: 44px;
+}
+
+@media (max-width: 480px) {
+    .issue-details-header .issue-details-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .issue-details-header .issue-open-button,
+    .issue-details-actions .track-issue-control,
+    .issue-details-actions .track-issue-button {
+        width: 100%;
+    }
+}

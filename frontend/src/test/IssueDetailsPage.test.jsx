@@ -23,6 +23,7 @@ import {
 import IssueDetailsPage from "../pages/IssueDetailsPage.jsx";
 import { apiRequest } from "../services/api.js";
 import { getClientId } from "../clientId.js";
+import useContributions from "../hooks/useContributions.js";
 
 vi.mock("../services/api.js", () => ({
   apiRequest: vi.fn(),
@@ -30,6 +31,10 @@ vi.mock("../services/api.js", () => ({
 
 vi.mock("../clientId.js", () => ({
   getClientId: vi.fn(),
+}));
+
+vi.mock("../hooks/useContributions.js", () => ({
+    default: vi.fn()
 }));
 
 const sampleDetails = {
@@ -116,7 +121,15 @@ function renderPage(
 
 beforeEach(() => {
   vi.resetAllMocks();
-
+  useContributions.mockReturnValue({
+    isLoaded: true,
+    isLoading: false,
+    error: null,
+    loadContributions: vi.fn().mockResolvedValue(undefined),
+    trackContribution: vi.fn().mockResolvedValue(undefined),
+    isTracked: vi.fn().mockReturnValue(false),
+    isTracking: vi.fn().mockReturnValue(false)
+});
   getClientId.mockReturnValue("test-user-123");
 
   apiRequest.mockResolvedValue(
@@ -902,5 +915,163 @@ describe("Issue details Intelli Analysis integration", () => {
         });
 
         expect(signal.aborted).toBe(true);
+    });
+});
+
+
+
+describe("Issue details contribution tracking", () => {
+
+    it("renders Track Issue alongside existing actions", async () => {
+        renderPage();
+
+        expect(
+            await screen.findByRole("button", {
+                name: "Track Issue"
+            })
+        ).toBeEnabled();
+
+        expect(
+            screen.getByRole("link", {
+                name: /Open Issue/
+            })
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByRole("button", {
+                name: "Intelli Analysis"
+            })
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByRole("heading", {
+                name: "Contribution Fit"
+            })
+        ).toBeInTheDocument();
+    });
+
+    it("tracks the issue as interested by default", async () => {
+        const user = userEvent.setup();
+
+        const trackContribution = vi.fn()
+            .mockResolvedValue(undefined);
+
+        useContributions.mockReturnValue({
+            ...useContributions(),
+            trackContribution
+        });
+
+        renderPage();
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Track Issue"
+            })
+        );
+
+        expect(trackContribution).toHaveBeenCalledTimes(1);
+
+        expect(trackContribution).toHaveBeenCalledWith({
+            github_issue_id: "101",
+            repository_full_name: "openscout/demo",
+            issue_number: 42,
+            issue_title: "Fix authentication bug",
+            issue_url:
+                "https://github.com/openscout/demo/issues/42",
+            status: "interested"
+        });
+    });
+
+    it("disables tracking for an already tracked issue", async () => {
+        useContributions.mockReturnValue({
+            ...useContributions(),
+            isTracked: vi.fn().mockReturnValue(true)
+        });
+
+        renderPage();
+
+        expect(
+            await screen.findByRole("button", {
+                name: "Tracked"
+            })
+        ).toBeDisabled();
+    });
+
+    it("disables repeated submissions while tracking", async () => {
+        useContributions.mockReturnValue({
+            ...useContributions(),
+            isTracking: vi.fn().mockReturnValue(true)
+        });
+
+        renderPage();
+
+        expect(
+            await screen.findByRole("button", {
+                name: "Tracking..."
+            })
+        ).toBeDisabled();
+    });
+
+    it("displays tracking failures without removing Contribution Fit", async () => {
+        const user = userEvent.setup();
+
+        useContributions.mockReturnValue({
+            ...useContributions(),
+            trackContribution: vi.fn().mockRejectedValue(
+                new Error("Unable to track issue.")
+            )
+        });
+
+        renderPage();
+
+        await user.click(
+            await screen.findByRole("button", {
+                name: "Track Issue"
+            })
+        );
+
+        expect(
+            await screen.findByRole("alert")
+        ).toHaveTextContent("Unable to track issue.");
+
+        expect(
+            screen.getByRole("button", {
+                name: "Try Again"
+            })
+        ).toBeEnabled();
+
+        expect(
+            screen.getByRole("heading", {
+                name: "Contribution Fit"
+            })
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByRole("button", {
+                name: "Intelli Analysis"
+            })
+        ).toBeInTheDocument();
+    });
+
+    it("does not offer tracking for unverified issue URLs", async () => {
+        apiRequest.mockResolvedValue(
+            makeDetails({
+                issue: {
+                    issueUrl: "https://example.com/issue/42"
+                }
+            })
+        );
+
+        renderPage();
+
+        await screen.findByText(
+            "Verified GitHub issue link unavailable."
+        );
+
+        expect(
+            screen.queryByRole("button", {
+                name: "Track Issue"
+            })
+        ).not.toBeInTheDocument();
     });
 });

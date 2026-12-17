@@ -1,0 +1,1283 @@
+/* =========================================
+   OPENSCOUT — CONTRIBUTION TRACKER
+========================================= */
+
+.my-contributions-page {
+    --contribution-interested: #a8d8ff;
+    --contribution-in-progress: #f4ce80;
+    --contribution-submitted: #cbb4ff;
+    --contribution-merged: #b5e78b;
+    --contribution-danger: #ff9999;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-bottom: 60px;
+    overflow-wrap: anywhere;
+}
+
+.my-contributions-page *,
+.my-contributions-page *::before,
+.my-contributions-page *::after {
+    box-sizing: border-box;
+}
+
+.my-contributions-page button,
+.my-contributions-page select,
+.my-contributions-page a {
+    max-width: 100%;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.contributions-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 36px;
+}
+
+.contributions-heading > div {
+    min-width: 0;
+}
+
+.contributions-eyebrow {
+    margin: 0;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+.contributions-heading h1 {
+    margin: 10px 0;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+}
+
+.contributions-subtitle {
+    max-width: 650px;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   BUTTONS AND LINKS
+========================================= */
+
+.contributions-discover-link,
+.contributions-refresh-button,
+.contribution-github-link,
+.contribution-remove-button,
+.contributions-primary-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    min-height: 44px;
+    min-width: 0;
+    padding: 10px 16px;
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    background: var(--card-bg);
+    color: var(--text-main);
+
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.contributions-discover-link {
+    flex-shrink: 0;
+}
+
+.contributions-refresh-button svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.contributions-discover-link:hover,
+.contributions-refresh-button:hover:not(:disabled),
+.contribution-github-link:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary);
+}
+
+.contributions-primary-link {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #101010;
+    font-weight: 750;
+}
+
+.contributions-primary-link:hover {
+    background: var(--primary-button-hover);
+    border-color: var(--primary-button-hover);
+}
+
+.my-contributions-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.contributions-dashboard {
+    min-width: 0;
+    margin-bottom: 36px;
+}
+
+.dashboard-section-heading {
+    margin-bottom: 20px;
+}
+
+.dashboard-section-heading h2,
+.contributions-section-heading h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+    letter-spacing: -0.4px;
+}
+
+.dashboard-section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.contribution-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.contribution-metric {
+    --metric-color: var(--primary);
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    padding: 20px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--metric-color);
+    border-radius: 14px;
+}
+
+.contribution-metric-interested {
+    --metric-color: var(--contribution-interested);
+}
+
+.contribution-metric-in_progress {
+    --metric-color: var(--contribution-in-progress);
+}
+
+.contribution-metric-submitted {
+    --metric-color: var(--contribution-submitted);
+}
+
+.contribution-metric-merged {
+    --metric-color: var(--contribution-merged);
+}
+
+.contribution-metric-label {
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.contribution-metric-value {
+    margin: 12px 0 8px;
+    color: var(--metric-color);
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.contribution-metric-description {
+    color: var(--text-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   CONTRIBUTION DISTRIBUTION
+========================================= */
+
+.contribution-distribution {
+    min-width: 0;
+    padding: 22px 24px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.distribution-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.distribution-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.distribution-heading > span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.distribution-bar {
+    display: flex;
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    background: var(--input-bg);
+    border-radius: 20px;
+}
+
+.distribution-segment {
+    flex-shrink: 0;
+    height: 100%;
+    transition: width 0.25s ease;
+}
+
+.distribution-color-interested {
+    background: var(--contribution-interested);
+}
+
+.distribution-color-in_progress {
+    background: var(--contribution-in-progress);
+}
+
+.distribution-color-submitted {
+    background: var(--contribution-submitted);
+}
+
+.distribution-color-merged {
+    background: var(--contribution-merged);
+}
+
+.distribution-legend {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.distribution-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.distribution-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.distribution-legend-item strong {
+    flex-shrink: 0;
+    margin-left: auto;
+    color: var(--text-main);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.distribution-empty {
+    padding: 20px;
+    background: var(--input-bg);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.dashboard-stale-message {
+    margin: 16px 0 0;
+    color: var(--contribution-in-progress);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   TRACKED ISSUES HEADING
+========================================= */
+
+.contributions-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.contributions-section-heading > div {
+    min-width: 0;
+}
+
+.contributions-section-heading p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* =========================================
+   FILTER AND SORT TOOLBAR
+========================================= */
+
+.contribution-filter-bar {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr)
+        minmax(0, auto);
+
+    align-items: end;
+    gap: 16px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.contribution-control-label {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 8px;
+
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.contribution-control-label select {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 10px 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    background: var(--input-bg);
+    color: var(--text-main);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
+.contribution-control-label select:hover:not(:disabled) {
+    border-color: var(--primary);
+}
+
+.contribution-control-label select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.contribution-control-label select option {
+    background: var(--card-bg);
+    color: var(--text-main);
+}
+
+.contribution-results-count {
+    align-self: end;
+    margin: 0 0 13px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+}
+
+.contributions-status-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 22px;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.contributions-status-note svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   CONTRIBUTION CARDS
+========================================= */
+
+.contributions-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 20px;
+    min-width: 0;
+}
+
+.contribution-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    max-width: 100%;
+    padding: 24px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition: border-color 0.2s ease;
+}
+
+.contribution-card:hover,
+.contribution-card:focus-within {
+    border-color: var(--primary);
+}
+
+.contribution-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+
+.contribution-repository {
+    flex: 1 1 160px;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.contribution-issue-number {
+    margin: 18px 0 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.contribution-card-title {
+    min-width: 0;
+    margin: 0 0 24px;
+    font-size: 19px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.contribution-card-title a {
+    color: var(--text-main);
+    text-decoration: none;
+}
+
+.contribution-card-title a:hover {
+    color: var(--primary);
+}
+
+/* =========================================
+   STATUS INDICATORS
+========================================= */
+
+.contribution-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+
+    max-width: 100%;
+    padding: 6px 10px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.contribution-status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.contribution-status-interested {
+    color: var(--contribution-interested);
+    background: #233345;
+    border-color: #41678c;
+}
+
+.contribution-status-in_progress {
+    color: var(--contribution-in-progress);
+    background: #3c3220;
+    border-color: #8b713c;
+}
+
+.contribution-status-submitted {
+    color: var(--contribution-submitted);
+    background: #342941;
+    border-color: #73589a;
+}
+
+.contribution-status-merged {
+    color: var(--contribution-merged);
+    background: #293a21;
+    border-color: #56873b;
+}
+
+/* =========================================
+   TRACKING DATES
+========================================= */
+
+.contribution-dates {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+}
+
+.contribution-dates div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.contribution-dates span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.contribution-dates strong {
+    color: var(--text-main);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =========================================
+   CONTRIBUTION MANAGEMENT
+========================================= */
+
+.contribution-management {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    min-width: 0;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+}
+
+.contribution-management .contribution-control-label {
+    flex: 1 1 150px;
+}
+
+.contribution-remove-button {
+    border-color: #794646;
+    background: #332020;
+    color: var(--contribution-danger);
+}
+
+.contribution-remove-button:hover:not(:disabled) {
+    background: #492626;
+    border-color: var(--contribution-danger);
+}
+
+/* =========================================
+   REMOVAL CONFIRMATION
+========================================= */
+
+.contribution-confirmation {
+    flex: 1 0 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px;
+
+    background: #2c2020;
+    border: 1px solid #794646;
+    border-radius: 10px;
+}
+
+.contribution-confirmation h4 {
+    margin: 0 0 8px;
+    color: var(--contribution-danger);
+    font-size: 14px;
+}
+
+.contribution-confirmation p {
+    margin: 0 0 16px;
+    color: #e5c5c5;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.contribution-confirmation-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contribution-request-state,
+.contributions-refresh-state {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 0;
+    color: var(--primary);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.contribution-request-state {
+    flex-basis: 100%;
+}
+
+.contributions-refresh-state {
+    margin-bottom: 18px;
+}
+
+/* =========================================
+   INLINE REQUEST FAILURE
+========================================= */
+
+.contribution-action-error {
+    flex-basis: 100%;
+    min-width: 0;
+    padding: 14px;
+
+    background: #332020;
+    border: 1px solid #794646;
+    border-radius: 9px;
+
+    color: var(--contribution-danger);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.contribution-action-error strong {
+    display: block;
+    font-size: 13px;
+}
+
+.contribution-action-error p {
+    margin: 6px 0 12px;
+}
+
+.contribution-action-error button {
+    font-size: 12px;
+}
+
+/* =========================================
+   CARD NAVIGATION
+========================================= */
+
+.contribution-card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.contribution-details-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.contribution-details-link:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   PROFESSIONAL EMPTY STATES
+========================================= */
+
+.contributions-state {
+    min-width: 0;
+    padding: 52px 24px;
+
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    text-align: center;
+}
+
+.contributions-state-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+
+    background: var(--primary-hover);
+    color: var(--primary);
+
+    border: 1px solid #4c6534;
+    border-radius: 18px;
+}
+
+.contributions-state-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.contributions-state-eyebrow {
+    display: block;
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+}
+
+.contributions-state h3 {
+    margin: 12px 0;
+    font-size: 24px;
+    letter-spacing: -0.4px;
+}
+
+.contributions-state p {
+    max-width: 490px;
+    margin: 0 auto 24px;
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.contributions-empty-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+
+    width: 100%;
+    max-width: 600px;
+    margin: 28px auto;
+}
+
+.contributions-empty-steps > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    min-width: 0;
+    padding: 18px;
+
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    text-align: left;
+}
+
+.contributions-empty-steps span {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.contributions-empty-steps strong {
+    color: var(--text-main);
+    font-size: 14px;
+}
+
+.contributions-empty-steps small {
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   LOADING SKELETONS
+========================================= */
+
+.contributions-loading-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.contributions-spinner {
+    display: inline-block;
+
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+    border: 2px solid var(--border);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+
+    animation: contributions-spin 0.8s linear infinite;
+}
+
+.skeleton,
+.metric-loading {
+    background: linear-gradient(
+        100deg,
+        #333331 25%,
+        #424240 50%,
+        #333331 75%
+    );
+
+    background-size: 200% 100%;
+    border-radius: 6px;
+
+    animation: contributions-shimmer 1.6s ease-in-out infinite;
+}
+
+.metric-loading {
+    min-width: 54px;
+    min-height: 38px;
+    color: transparent;
+}
+
+.contribution-skeleton-card {
+    gap: 18px;
+    pointer-events: none;
+}
+
+.skeleton-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.skeleton-repository {
+    width: 48%;
+    height: 14px;
+}
+
+.skeleton-badge {
+    width: 24%;
+    height: 28px;
+}
+
+.skeleton-short {
+    width: 28%;
+    height: 12px;
+}
+
+.skeleton-medium {
+    width: 42%;
+    height: 14px;
+}
+
+.skeleton-title {
+    width: 88%;
+    height: 22px;
+}
+
+.skeleton-control {
+    width: 100%;
+    height: 44px;
+}
+
+.skeleton-button {
+    width: 30%;
+    height: 40px;
+}
+
+.skeleton-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+}
+
+.skeleton-distribution {
+    width: 100%;
+    height: 14px;
+    border-radius: 20px;
+}
+
+.skeleton-legend {
+    width: 100%;
+    height: 13px;
+}
+
+@keyframes contributions-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes contributions-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* =========================================
+   PAGE FAILURE STATE
+========================================= */
+
+.contributions-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    min-width: 0;
+    padding: 20px;
+    margin-bottom: 24px;
+
+    background: #332020;
+    border: 1px solid #a85c5c;
+    border-radius: 12px;
+    color: #ffd0d0;
+}
+
+.contributions-error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    background: #492626;
+    border-radius: 10px;
+    color: var(--contribution-danger);
+}
+
+.contributions-error-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.contributions-error h3 {
+    margin: 0 0 10px;
+    font-size: 17px;
+}
+
+.contributions-error p {
+    margin: 0 0 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.contributions-error .contributions-error-hint {
+    color: #e5baba;
+    font-size: 12px;
+}
+
+.contributions-error-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.contributions-error button {
+    min-height: 44px;
+    padding: 10px 16px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: var(--primary);
+    color: #101010;
+
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contributions-error button:hover:not(:disabled) {
+    background: var(--primary-button-hover);
+}
+
+.contributions-error a {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.my-contributions-page a:focus-visible,
+.my-contributions-page button:focus-visible,
+.my-contributions-page select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+    .contribution-metrics-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .contribution-filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contribution-results-count {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+}
+
+@media (max-width: 850px) {
+    .contributions-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .distribution-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+    .my-contributions-page {
+        padding-bottom: 32px;
+    }
+
+    .contributions-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .contributions-heading h1 {
+        font-size: 30px;
+    }
+
+    .contributions-discover-link {
+        width: 100%;
+    }
+
+    .dashboard-section-heading h2,
+    .contributions-section-heading h2 {
+        font-size: 21px;
+    }
+
+    .contribution-metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .contribution-metric-total {
+        grid-column: 1 / -1;
+    }
+
+    .contribution-metric {
+        padding: 16px;
+    }
+
+    .contribution-distribution {
+        padding: 18px;
+    }
+
+    .contributions-dashboard {
+        margin-bottom: 28px;
+    }
+
+    .contribution-filter-bar {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 16px;
+    }
+
+    .contribution-control-label select {
+        font-size: 16px;
+    }
+
+    .contribution-card {
+        padding: 18px;
+    }
+
+    .contributions-state {
+        padding: 36px 18px;
+    }
+
+    .contributions-state h3 {
+        font-size: 21px;
+    }
+
+    .contributions-empty-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contributions-empty-steps > div {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        column-gap: 12px;
+        row-gap: 5px;
+        padding: 14px;
+    }
+
+    .contributions-empty-steps span {
+        grid-row: 1 / 3;
+        align-self: center;
+    }
+
+    .contributions-empty-steps small {
+        grid-column: 2;
+    }
+
+    .contributions-error {
+        padding: 16px;
+    }
+}
+
+/* =========================================
+   NARROW MOBILE SCREENS
+========================================= */
+
+@media (max-width: 400px) {
+    .contributions-section-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .contribution-dates {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .distribution-legend {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contribution-metric-label {
+        font-size: 12px;
+    }
+
+    .contribution-metric-description {
+        font-size: 11px;
+    }
+
+    .contribution-management {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contribution-management .contribution-control-label {
+        flex-basis: auto;
+    }
+
+    .contribution-confirmation {
+        flex-basis: auto;
+        width: 100%;
+    }
+
+    .contribution-confirmation-actions,
+    .contribution-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .contribution-details-link {
+        justify-content: center;
+    }
+
+    .contributions-error {
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .my-contributions-page *,
+    .my-contributions-page *::before,
+    .my-contributions-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

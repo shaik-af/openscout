@@ -1,4 +1,3 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -6,6 +5,11 @@ import { MemoryRouter } from "react-router-dom";
 
 import SearchPanel from "../components/SearchPanel.jsx";
 import { searchGitHubIssues } from "../services/searchApi.js";
+
+
+vi.mock("../components/TrackIssueButton.jsx", () => ({
+    default: () => null
+}));
 
 vi.mock("../services/searchApi.js", () => ({
     searchGitHubIssues: vi.fn()

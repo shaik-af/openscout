@@ -7,6 +7,8 @@ import recommendationRoutes from "./routes/recommendationRoutes.js";
 import filteredSearchRoutes from "./routes/filteredSearchRoutes.js";
 import profileRoutes from "./routes/profileRoutes.js";
 import issueRoutes from "./routes/issueRoutes.js";
+
+import contributionRoutes from "./routes/contributionRoutes.js";
 import intelliAnalysisRoutes from "./routes/intelliAnalysisRoutes.js";
 
 import {
@@ -34,6 +36,10 @@ app.use("/api/v1/profile", profileRoutes);
 
 // Intelli Analysis API
 app.use("/api/v1/issues", intelliAnalysisRoutes);
+
+
+app.use("/api/v1/issues", issueRoutes);
+app.use("/api/v1/contributions", contributionRoutes);
 
 // Existing issue API
 app.use("/api/v1/issues", issueRoutes);
