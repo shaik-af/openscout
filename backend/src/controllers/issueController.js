@@ -1,11 +1,82 @@
-
 import * as issueService from "../services/issueService.js";
+
 import {
     getGitHubIssue,
     getGitHubIssueComments
 } from "../services/githubService.js";
+
 import { analyzeContributionFit } from "../services/contributionFitService.js";
 import { rankRecommendedIssues } from "../services/issueRankingService.js";
+
+import {
+    getCachedIssue,
+    cacheIssue
+} from "../services/issueCacheService.js";
+
+// =========================================
+// PERSISTENT CACHE MANAGEMENT
+// =========================================
+
+let pendingDetailWrites = 0;
+
+function persistDetail(issue) {
+    if (pendingDetailWrites >= 8) {
+        return;
+    }
+
+    pendingDetailWrites++;
+
+    void Promise.resolve()
+        .then(() => cacheIssue(issue))
+        .catch(error => {
+            console.warn(
+                "Persistent issue cache write failed:",
+                error?.code ?? error?.name
+            );
+        })
+        .finally(() => {
+            pendingDetailWrites--;
+        });
+}
+
+function isMatchingCachedIssue(issue, owner, repo, issueNumber) {
+    if (
+        !issue ||
+        typeof issue !== "object" ||
+        Array.isArray(issue) ||
+        !Number.isSafeInteger(issue.id) ||
+        issue.id <= 0 ||
+        issue.number !== Number(issueNumber) ||
+        typeof issue.title !== "string" ||
+        !issue.title.trim() ||
+        !["open", "closed"].includes(issue.state) ||
+        Object.hasOwn(issue, "pull_request")
+    ) {
+        return false;
+    }
+
+    try {
+        const repository = new URL(issue.repository_url);
+        const url = new URL(issue.html_url);
+
+        const path = `/${owner}/${repo}`.toLowerCase();
+
+        return (
+            repository.origin === "https://api.github.com" &&
+            repository.pathname.toLowerCase() === `/repos${path}` &&
+            url.origin === "https://github.com" &&
+            url.pathname.toLowerCase() ===
+                `${path}/issues/${issueNumber}`
+        );
+
+    } catch {
+        return false;
+    }
+}
+
+// =========================================
+// VALIDATION ERROR
+// =========================================
 
 function createValidationError(message, code) {
     const error = new Error(message);
@@ -15,6 +86,10 @@ function createValidationError(message, code) {
 
     return error;
 }
+
+// =========================================
+// SEARCH ISSUES
+// =========================================
 
 async function searchIssues(req, res, next) {
     try {
@@ -98,6 +173,10 @@ async function searchIssues(req, res, next) {
     }
 }
 
+// =========================================
+// CALCULATE FIT SCORE
+// =========================================
+
 async function calculateFitScore(req, res, next) {
     try {
         const { userId, issue } = req.body || {};
@@ -158,11 +237,18 @@ async function calculateFitScore(req, res, next) {
     }
 }
 
+// =========================================
+// RANK ISSUES
+// =========================================
+
 async function rankIssues(req, res, next) {
     try {
         const { userId, issues } = req.body || {};
 
-        if (typeof userId !== "string" || !userId.trim()) {
+        if (
+            typeof userId !== "string" ||
+            !userId.trim()
+        ) {
             throw createValidationError(
                 "A valid userId is required",
                 "INVALID_USER_ID"
@@ -239,16 +325,72 @@ async function getIssueDetails(req, res, next) {
             );
         }
 
-        // Fetch issue first so invalid or missing issues
-        // do not trigger unnecessary comment requests.
-        const issueResult = await getGitHubIssue(
-            owner,
-            repo,
-            issueNumber
-        );
+        let issueResult = null;
+
+        // Attempt to retrieve a fresh PostgreSQL cache entry.
+        // Database failures must not prevent GitHub fallback.
+        try {
+            const validLocation =
+                /^[A-Za-z0-9-]+$/.test(owner) &&
+                /^[A-Za-z0-9_.-]+$/.test(repo) &&
+                repo !== "." &&
+                repo !== ".." &&
+                /^[1-9]\d*$/.test(issueNumber) &&
+                Number(issueNumber) <= 2147483647;
+
+            const cachedIssue = validLocation
+                ? await getCachedIssue(
+                    owner,
+                    repo,
+                    issueNumber
+                )
+                : null;
+
+            if (
+                isMatchingCachedIssue(
+                    cachedIssue,
+                    owner,
+                    repo,
+                    issueNumber
+                )
+            ) {
+                issueResult = {
+                    data: cachedIssue,
+                    rateLimit: null
+                };
+            }
+
+        } catch (error) {
+            console.warn(
+                "Persistent issue cache read failed:",
+                error?.code ?? error?.name
+            );
+        }
+
+        // Fetch from GitHub when the cache is unavailable,
+        // expired, missing or invalid.
+        if (!issueResult) {
+            issueResult = await getGitHubIssue(
+                owner,
+                repo,
+                issueNumber
+            );
+
+            if (
+                isMatchingCachedIssue(
+                    issueResult.data,
+                    owner,
+                    repo,
+                    issueNumber
+                )
+            ) {
+                persistDetail(issueResult.data);
+            }
+        }
 
         const rawIssue = issueResult.data;
 
+        // Comments remain live GitHub data.
         const commentsResult = await getGitHubIssueComments(
             owner,
             repo,
@@ -267,19 +409,18 @@ async function getIssueDetails(req, res, next) {
             issueUrl: rawIssue.html_url,
 
             repositoryName: `${owner}/${repo}`,
-            repositoryUrl:
-                rawIssue.repository_url
-                    ? `https://github.com/${owner}/${repo}`
-                    : `https://github.com/${owner}/${repo}`,
+            repositoryUrl: `https://github.com/${owner}/${repo}`,
 
             labels: Array.isArray(rawIssue.labels)
                 ? rawIssue.labels.map(label => ({
                     name: typeof label === "string"
                         ? label
                         : label.name,
+
                     color: typeof label === "string"
                         ? null
                         : label.color ?? null,
+
                     description: typeof label === "string"
                         ? null
                         : label.description ?? null
@@ -305,6 +446,7 @@ async function getIssueDetails(req, res, next) {
             id: comment.id,
             body: comment.body ?? "",
             url: comment.html_url,
+
             author: comment.user
                 ? {
                     login: comment.user.login,
@@ -312,6 +454,7 @@ async function getIssueDetails(req, res, next) {
                     profileUrl: comment.user.html_url
                 }
                 : null,
+
             createdAt: comment.created_at,
             updatedAt: comment.updated_at
         }));
@@ -329,6 +472,7 @@ async function getIssueDetails(req, res, next) {
             success: true,
             issue,
             comments,
+
             commentsPagination: {
                 page: 1,
                 perPage: 30,
@@ -336,7 +480,9 @@ async function getIssueDetails(req, res, next) {
                 total: issue.commentsCount,
                 hasNextPage: issue.commentsCount > 30
             },
+
             recommendation,
+
             rateLimit: {
                 issue: issueResult.rateLimit,
                 comments: commentsResult.rateLimit

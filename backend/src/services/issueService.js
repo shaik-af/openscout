@@ -1,15 +1,34 @@
-
-import { searchGitHubIssues } from "./githubService.js";
 import { franc } from "franc";
-
-// =========================================
-// ISSUE CACHE CONFIGURATION
-// =========================================
+import { searchGitHubIssues } from "./githubService.js";
+import { cacheIssues } from "./issueCacheService.js";
 
 const ISSUE_CACHE_TTL_MS = 5 * 60 * 1000;
 const MAX_CACHE_ENTRIES = 100;
 
 const issueCache = new Map();
+const pendingSearches = new Map();
+
+let pendingCacheWrites = 0;
+
+function persistIssues(issues) {
+    if (!issues.length || pendingCacheWrites >= 8) {
+        return;
+    }
+
+    pendingCacheWrites++;
+
+    void Promise.resolve()
+        .then(() => cacheIssues(issues))
+        .catch(error => {
+            console.warn(
+                "Persistent issue cache write failed:",
+                error?.code ?? error?.name
+            );
+        })
+        .finally(() => {
+            pendingCacheWrites--;
+        });
+}
 
 // =========================================
 // CACHE FUNCTIONS
@@ -265,30 +284,14 @@ function cleanLanguageText(value) {
     }
 
     return value
-        // Remove fenced code blocks.
         .replace(/```[\s\S]*?```/g, " ")
-
-        // Remove inline code.
         .replace(/`[^`]*`/g, " ")
-
-        // Remove URLs.
         .replace(/https?:\/\/\S+/gi, " ")
-
-        // Remove HTML tags.
         .replace(/<[^>]*>/g, " ")
-
-        // Remove Markdown images.
         .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
-
-        // Preserve Markdown link labels.
         .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-
-        // Remove common Markdown formatting.
         .replace(/[#*_~>|]/g, " ")
-
-        // Remove numbers and punctuation.
         .replace(/[0-9{}()[\];=\\/]/g, " ")
-
         .replace(/\s+/g, " ")
         .trim();
 }
@@ -364,7 +367,6 @@ function isEnglishIssue(issue) {
         return false;
     }
 
-    // Reject predominantly Chinese, Japanese, or Korean text.
     if (
         hasPredominantlyCjkText(title) ||
         hasPredominantlyCjkText(description)
@@ -375,8 +377,6 @@ function isEnglishIssue(issue) {
     const titleLanguage = detectLanguage(title);
     const descriptionLanguage = detectLanguage(description);
 
-    // Strong signal: a sufficiently long title is clearly
-    // written in another language.
     if (
         title.length >= 45 &&
         titleLanguage !== "eng" &&
@@ -385,8 +385,6 @@ function isEnglishIssue(issue) {
         return false;
     }
 
-    // Strong signal: a substantial description is
-    // written in another language.
     if (
         description.length >= 100 &&
         descriptionLanguage !== "eng" &&
@@ -397,14 +395,10 @@ function isEnglishIssue(issue) {
 
     const combinedLanguage = detectLanguage(combined);
 
-    // Accept English when the combined text is English.
     if (combinedLanguage === "eng") {
         return true;
     }
 
-    // Accept short technical issues when the title is
-    // recognized as English and the description is
-    // too short for reliable classification.
     if (
         titleLanguage === "eng" &&
         description.length < 100
@@ -440,6 +434,45 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
         };
     }
 
+    const pendingSearch = pendingSearches.get(cacheKey);
+
+    if (pendingSearch) {
+        const responseData = await pendingSearch;
+
+        return {
+            ...responseData,
+            cacheStatus: "HIT"
+        };
+    }
+
+    const searchPromise = fetchAndCacheIssues(
+        searchTerm,
+        page,
+        perPage,
+        cacheKey
+    );
+
+    pendingSearches.set(cacheKey, searchPromise);
+
+    try {
+        const responseData = await searchPromise;
+
+        return {
+            ...responseData,
+            cacheStatus: "MISS"
+        };
+
+    } finally {
+        pendingSearches.delete(cacheKey);
+    }
+}
+
+async function fetchAndCacheIssues(
+    searchTerm,
+    page,
+    perPage,
+    cacheKey
+) {
     const result = await searchGitHubIssues(
         searchTerm,
         page,
@@ -489,10 +522,10 @@ async function searchIssues(searchTerm, page = 1, perPage = 20) {
 
     setCachedResults(cacheKey, responseData);
 
-    return {
-        ...responseData,
-        cacheStatus: "MISS"
-    };
+    // Persist validated issues without blocking search responses.
+    persistIssues(englishIssues);
+
+    return responseData;
 }
 
 export {
