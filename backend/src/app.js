@@ -20,13 +20,20 @@ import {
 
 const app = express();
 
+const isProduction = process.env.NODE_ENV === "production";
+
+if (isProduction) {
+    app.set("trust proxy", 1);
+}
+
 // =========================================
 // GLOBAL MIDDLEWARE
 // =========================================
 
 const allowedOrigins = (
     process.env.CORS_ALLOWED_ORIGINS ||
-    "http://localhost:5173,http://127.0.0.1:5173"
+    process.env.CLIENT_ORIGIN ||
+    (isProduction ? "" : "http://localhost:5173,http://127.0.0.1:5173")
 ).split(",").map(origin => origin.trim()).filter(Boolean);
 
 app.use(helmet());
