@@ -1432,8 +1432,8 @@ button:focus-visible {
 
 /* Single-column issue list */
 
-.discover-dashboard .discover-issue-grid,
-.discover-dashboard .issue-grid {
+.discover-dashboard :where(.discover-section) .discover-issue-grid,
+.discover-dashboard :where(.discover-section) .issue-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
@@ -1442,7 +1442,7 @@ button:focus-visible {
 
 /* Horizontal card layout */
 
-.discover-dashboard .issue-card {
+.discover-dashboard :where(.discover-section) .issue-card {
     position: relative;
 
     display: grid;
@@ -1482,7 +1482,7 @@ button:focus-visible {
 
 /* Subtle hover without moving the list */
 
-.discover-dashboard
+.discover-dashboard :where(.discover-section)
 .issue-card:not(.issue-card-skeleton):hover {
     transform: none;
 
@@ -1493,15 +1493,15 @@ button:focus-visible {
 
 /* Expose existing card elements to the grid */
 
-.discover-dashboard .issue-card-top,
-.discover-dashboard .issue-card-meta,
-.discover-dashboard .issue-card-footer {
+.discover-dashboard :where(.discover-section) .issue-card-top,
+.discover-dashboard :where(.discover-section) .issue-card-meta,
+.discover-dashboard :where(.discover-section) .issue-card-footer {
     display: contents;
 }
 
 /* Repository */
 
-.discover-dashboard .issue-repository {
+.discover-dashboard :where(.discover-section) .issue-repository {
     grid-column: 1;
     grid-row: 1;
 
@@ -1519,7 +1519,7 @@ button:focus-visible {
 
 /* Fit Score — upper-right corner */
 
-.discover-dashboard .issue-fit {
+.discover-dashboard :where(.discover-section) .issue-fit {
     grid-column: 5;
     grid-row: 1;
 
@@ -1536,7 +1536,7 @@ button:focus-visible {
 
 /* Issue title */
 
-.discover-dashboard .issue-card-title {
+.discover-dashboard :where(.discover-section) .issue-card-title {
     grid-column: 1;
     grid-row: 2;
 
@@ -1557,18 +1557,18 @@ button:focus-visible {
     text-overflow: ellipsis;
 }
 
-.discover-dashboard .issue-card-title a {
+.discover-dashboard :where(.discover-section) .issue-card-title a {
     color: inherit;
     text-decoration: none;
 }
 
-.discover-dashboard .issue-card-title a:hover {
+.discover-dashboard :where(.discover-section) .issue-card-title a:hover {
     color: #a3df5f;
 }
 
 /* Compact description */
 
-.discover-dashboard .issue-card-description {
+.discover-dashboard :where(.discover-section) .issue-card-description {
     grid-column: 1;
     grid-row: 3;
 
@@ -1593,13 +1593,13 @@ button:focus-visible {
 
 /* Description and labels share the bottom row */
 
-.discover-dashboard
+.discover-dashboard :where(.discover-section)
 .issue-card:has(.issue-card-labels)
 .issue-card-description {
     width: 65%;
 }
 
-.discover-dashboard .issue-card-labels {
+.discover-dashboard :where(.discover-section) .issue-card-labels {
     grid-column: 1;
     grid-row: 3;
 
@@ -1618,7 +1618,7 @@ button:focus-visible {
     overflow: hidden;
 }
 
-.discover-dashboard .issue-label {
+.discover-dashboard :where(.discover-section) .issue-label {
     flex-shrink: 0;
 
     padding: 2px 7px;
@@ -1638,7 +1638,7 @@ button:focus-visible {
 
 /* Difficulty */
 
-.discover-dashboard
+.discover-dashboard :where(.discover-section)
 .issue-card-meta > span:first-child {
     grid-column: 2;
     grid-row: 2;
@@ -1651,7 +1651,7 @@ button:focus-visible {
 
 /* Confidence and evidence */
 
-.discover-dashboard .issue-confidence {
+.discover-dashboard :where(.discover-section) .issue-confidence {
     grid-column: 2;
     grid-row: 3;
 
@@ -1665,7 +1665,7 @@ button:focus-visible {
 
 /* Updated date */
 
-.discover-dashboard
+.discover-dashboard :where(.discover-section)
 .issue-card-meta > span:last-child {
     grid-column: 3;
     grid-row: 2 / 4;
@@ -1680,7 +1680,7 @@ button:focus-visible {
 
 /* Track Issue button */
 
-.discover-dashboard .issue-card > .track-issue-button {
+.discover-dashboard :where(.discover-section) .issue-card > .track-issue-button {
     grid-column: 4;
     grid-row: 2 / 4;
 
@@ -1707,8 +1707,8 @@ button:focus-visible {
 
 /* View Details */
 
-.discover-dashboard .issue-details-link,
-.discover-dashboard .issue-details-unavailable {
+.discover-dashboard :where(.discover-section) .issue-details-link,
+.discover-dashboard :where(.discover-section) .issue-details-unavailable {
     grid-column: 5;
     grid-row: 2 / 4;
 
@@ -1721,7 +1721,7 @@ button:focus-visible {
     white-space: nowrap;
 }
 
-.discover-dashboard .issue-details-link {
+.discover-dashboard :where(.discover-section) .issue-details-link {
     color: #91d344;
 }
 
@@ -1729,7 +1729,7 @@ button:focus-visible {
    28 — MATCHING HORIZONTAL LOADING SKELETONS
    ========================================================== */
 
-.discover-dashboard .issue-card.issue-card-skeleton {
+.discover-dashboard :where(.discover-section) .issue-card.issue-card-skeleton {
     min-height: 98px;
 
     padding: 15px 17px;
@@ -1739,7 +1739,7 @@ button:focus-visible {
     pointer-events: none;
 }
 
-.discover-dashboard .skeleton-repository {
+.discover-dashboard :where(.discover-section) .skeleton-repository {
     grid-column: 1;
     grid-row: 1;
 
@@ -1747,7 +1747,7 @@ button:focus-visible {
     height: 10px;
 }
 
-.discover-dashboard .skeleton-fit {
+.discover-dashboard :where(.discover-section) .skeleton-fit {
     grid-column: 5;
     grid-row: 1;
 
@@ -1759,15 +1759,15 @@ button:focus-visible {
     border-radius: 20px;
 }
 
-.discover-dashboard .skeleton-content,
-.discover-dashboard .skeleton-description,
-.discover-dashboard .skeleton-card-bottom,
-.discover-dashboard .skeleton-card-meta,
-.discover-dashboard .skeleton-card-footer {
+.discover-dashboard :where(.discover-section) .skeleton-content,
+.discover-dashboard :where(.discover-section) .skeleton-description,
+.discover-dashboard :where(.discover-section) .skeleton-card-bottom,
+.discover-dashboard :where(.discover-section) .skeleton-card-meta,
+.discover-dashboard :where(.discover-section) .skeleton-card-footer {
     display: contents;
 }
 
-.discover-dashboard .skeleton-title {
+.discover-dashboard :where(.discover-section) .skeleton-title {
     grid-column: 1;
     grid-row: 2;
 
@@ -1777,13 +1777,13 @@ button:focus-visible {
     margin: 0;
 }
 
-.discover-dashboard .skeleton-title-short,
-.discover-dashboard .skeleton-line-short,
-.discover-dashboard .skeleton-line:not(:first-child) {
+.discover-dashboard :where(.discover-section) .skeleton-title-short,
+.discover-dashboard :where(.discover-section) .skeleton-line-short,
+.discover-dashboard :where(.discover-section) .skeleton-line:not(:first-child) {
     display: none;
 }
 
-.discover-dashboard .skeleton-line:first-child {
+.discover-dashboard :where(.discover-section) .skeleton-line:first-child {
     grid-column: 1;
     grid-row: 3;
 
@@ -1793,7 +1793,7 @@ button:focus-visible {
     margin: 0;
 }
 
-.discover-dashboard .skeleton-labels {
+.discover-dashboard :where(.discover-section) .skeleton-labels {
     grid-column: 1;
     grid-row: 3;
 
@@ -1809,15 +1809,15 @@ button:focus-visible {
     overflow: hidden;
 }
 
-.discover-dashboard .skeleton-label,
-.discover-dashboard .skeleton-label-small {
+.discover-dashboard :where(.discover-section) .skeleton-label,
+.discover-dashboard :where(.discover-section) .skeleton-label-small {
     width: 45px;
     height: 17px;
 
     border-radius: 20px;
 }
 
-.discover-dashboard .skeleton-card-meta
+.discover-dashboard :where(.discover-section) .skeleton-card-meta
 .skeleton-meta:first-child {
     grid-column: 2;
     grid-row: 2;
@@ -1826,7 +1826,7 @@ button:focus-visible {
     height: 11px;
 }
 
-.discover-dashboard .skeleton-card-meta
+.discover-dashboard :where(.discover-section) .skeleton-card-meta
 .skeleton-meta:last-child {
     grid-column: 3;
     grid-row: 2 / 4;
@@ -1835,7 +1835,7 @@ button:focus-visible {
     height: 11px;
 }
 
-.discover-dashboard .skeleton-confidence {
+.discover-dashboard :where(.discover-section) .skeleton-confidence {
     grid-column: 2;
     grid-row: 3;
 
@@ -1843,7 +1843,7 @@ button:focus-visible {
     height: 10px;
 }
 
-.discover-dashboard .skeleton-details {
+.discover-dashboard :where(.discover-section) .skeleton-details {
     grid-column: 5;
     grid-row: 2 / 4;
 
@@ -1855,7 +1855,7 @@ button:focus-visible {
 
 /* Track button placeholder */
 
-.discover-dashboard .issue-card-skeleton::before {
+.discover-dashboard :where(.discover-section) .issue-card-skeleton::before {
     content: "";
 
     grid-column: 4;
@@ -1877,7 +1877,7 @@ button:focus-visible {
    ========================================================== */
 
 @media (max-width: 1100px) {
-    .discover-dashboard .issue-card {
+    .discover-dashboard :where(.discover-section) .issue-card {
         grid-template-columns:
             minmax(0, 1fr)
             150px
@@ -1888,17 +1888,17 @@ button:focus-visible {
         column-gap: 12px;
     }
 
-    .discover-dashboard .issue-card-title {
+    .discover-dashboard :where(.discover-section) .issue-card-title {
         font-size: 15px;
     }
 
-    .discover-dashboard .issue-confidence {
+    .discover-dashboard :where(.discover-section) .issue-confidence {
         white-space: normal;
     }
 }
 
 @media (max-width: 900px) {
-    .discover-dashboard .issue-card {
+    .discover-dashboard :where(.discover-section) .issue-card {
         grid-template-columns:
             minmax(0, 1fr)
             minmax(0, 1fr)
@@ -1911,32 +1911,32 @@ button:focus-visible {
         padding: 16px;
     }
 
-    .discover-dashboard .issue-fit,
-    .discover-dashboard .skeleton-fit {
+    .discover-dashboard :where(.discover-section) .issue-fit,
+    .discover-dashboard :where(.discover-section) .skeleton-fit {
         grid-column: 3;
         grid-row: 1;
     }
 
-    .discover-dashboard .issue-card-title,
-    .discover-dashboard .skeleton-title {
+    .discover-dashboard :where(.discover-section) .issue-card-title,
+    .discover-dashboard :where(.discover-section) .skeleton-title {
         grid-column: 1 / -1;
         grid-row: 2;
     }
 
-    .discover-dashboard .issue-card-description,
-    .discover-dashboard .skeleton-line:first-child {
+    .discover-dashboard :where(.discover-section) .issue-card-description,
+    .discover-dashboard :where(.discover-section) .skeleton-line:first-child {
         grid-column: 1 / -1;
         grid-row: 3;
     }
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card:has(.issue-card-labels)
     .issue-card-description {
         width: 100%;
     }
 
-    .discover-dashboard .issue-card-labels,
-    .discover-dashboard .skeleton-labels {
+    .discover-dashboard :where(.discover-section) .issue-card-labels,
+    .discover-dashboard :where(.discover-section) .skeleton-labels {
         grid-column: 1 / -1;
         grid-row: 4;
 
@@ -1946,55 +1946,55 @@ button:focus-visible {
         flex-wrap: wrap;
     }
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card-meta > span:first-child,
-    .discover-dashboard .skeleton-card-meta
+    .discover-dashboard :where(.discover-section) .skeleton-card-meta
     .skeleton-meta:first-child {
         grid-column: 1;
         grid-row: 5;
     }
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card-meta > span:last-child,
-    .discover-dashboard .skeleton-card-meta
+    .discover-dashboard :where(.discover-section) .skeleton-card-meta
     .skeleton-meta:last-child {
         grid-column: 2;
         grid-row: 5;
     }
 
-    .discover-dashboard .issue-confidence,
-    .discover-dashboard .skeleton-confidence {
+    .discover-dashboard :where(.discover-section) .issue-confidence,
+    .discover-dashboard :where(.discover-section) .skeleton-confidence {
         grid-column: 1 / 3;
         grid-row: 6;
     }
 
-    .discover-dashboard .issue-card > .track-issue-button,
-    .discover-dashboard .issue-card-skeleton::before {
+    .discover-dashboard :where(.discover-section) .issue-card > .track-issue-button,
+    .discover-dashboard :where(.discover-section) .issue-card-skeleton::before {
         grid-column: 1;
         grid-row: 7;
     }
 
-    .discover-dashboard .issue-details-link,
-    .discover-dashboard .issue-details-unavailable,
-    .discover-dashboard .skeleton-details {
+    .discover-dashboard :where(.discover-section) .issue-details-link,
+    .discover-dashboard :where(.discover-section) .issue-details-unavailable,
+    .discover-dashboard :where(.discover-section) .skeleton-details {
         grid-column: 3;
         grid-row: 7;
     }
 }
 
 @media (max-width: 600px) {
-    .discover-dashboard .issue-card,
-    .discover-dashboard .issue-card.issue-card-skeleton {
+    .discover-dashboard :where(.discover-section) .issue-card,
+    .discover-dashboard :where(.discover-section) .issue-card.issue-card-skeleton {
         padding: 14px;
 
         gap: 10px;
     }
 
-    .discover-dashboard .issue-card-title {
+    .discover-dashboard :where(.discover-section) .issue-card-title {
         white-space: normal;
     }
 
-    .discover-dashboard .issue-card-description {
+    .discover-dashboard :where(.discover-section) .issue-card-description {
         display: -webkit-box;
 
         white-space: normal;
@@ -2004,21 +2004,21 @@ button:focus-visible {
         line-clamp: 2;
     }
 
-    .discover-dashboard .issue-repository {
+    .discover-dashboard :where(.discover-section) .issue-repository {
         grid-column: 1 / 3;
     }
 
-    .discover-dashboard .issue-card-labels {
+    .discover-dashboard :where(.discover-section) .issue-card-labels {
         overflow: visible;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .discover-dashboard .issue-card {
+    .discover-dashboard :where(.discover-section) .issue-card {
         transition: none;
     }
 
-    .discover-dashboard .issue-card-skeleton::before {
+    .discover-dashboard :where(.discover-section) .issue-card-skeleton::before {
         animation: none;
     }
 }
@@ -2028,7 +2028,7 @@ button:focus-visible {
    30 — PROFESSIONAL ISSUE CARD TYPOGRAPHY
    ========================================================== */
 
-.discover-dashboard .issue-card {
+.discover-dashboard :where(.discover-section) .issue-card {
     min-height: 140px;
     padding: 20px 22px;
 
@@ -2046,7 +2046,7 @@ button:focus-visible {
 
 /* Repository name */
 
-.discover-dashboard .issue-repository {
+.discover-dashboard :where(.discover-section) .issue-repository {
     font-size: 14px;
     font-weight: 400;
     line-height: 1.5;
@@ -2056,7 +2056,7 @@ button:focus-visible {
 
 /* Issue title */
 
-.discover-dashboard .issue-card-title {
+.discover-dashboard :where(.discover-section) .issue-card-title {
     font-size: 20px;
     font-weight: 600;
     line-height: 1.4;
@@ -2066,7 +2066,7 @@ button:focus-visible {
     color: #f1f4f0;
 }
 
-.discover-dashboard .issue-card-title a {
+.discover-dashboard :where(.discover-section) .issue-card-title a {
     font-size: inherit;
     font-weight: inherit;
     line-height: inherit;
@@ -2074,7 +2074,7 @@ button:focus-visible {
 
 /* Issue description */
 
-.discover-dashboard .issue-card-description {
+.discover-dashboard :where(.discover-section) .issue-card-description {
     font-size: 16px;
     font-weight: 400;
     line-height: 1.6;
@@ -2084,7 +2084,7 @@ button:focus-visible {
 
 /* Issue labels */
 
-.discover-dashboard .issue-label {
+.discover-dashboard :where(.discover-section) .issue-label {
     font-size: 13px;
     font-weight: 400;
     line-height: 1.4;
@@ -2095,14 +2095,14 @@ button:focus-visible {
     border-color: #3b473b;
 }
 
-.discover-dashboard .issue-card-labels {
+.discover-dashboard :where(.discover-section) .issue-card-labels {
     gap: 6px;
 }
 
 /* Difficulty */
 
-.discover-dashboard .issue-card-meta,
-.discover-dashboard .issue-card-meta > span {
+.discover-dashboard :where(.discover-section) .issue-card-meta,
+.discover-dashboard :where(.discover-section) .issue-card-meta > span {
     font-size: 15px;
     font-weight: 400;
     line-height: 1.5;
@@ -2112,7 +2112,7 @@ button:focus-visible {
 
 /* Updated date */
 
-.discover-dashboard
+.discover-dashboard :where(.discover-section)
 .issue-card-meta > span:last-child {
     font-size: 14px;
     line-height: 1.5;
@@ -2120,7 +2120,7 @@ button:focus-visible {
 
 /* Confidence and evidence */
 
-.discover-dashboard .issue-confidence {
+.discover-dashboard :where(.discover-section) .issue-confidence {
     font-size: 14px;
     font-weight: 400;
     line-height: 1.5;
@@ -2130,7 +2130,7 @@ button:focus-visible {
 
 /* Fit Score */
 
-.discover-dashboard .issue-fit {
+.discover-dashboard :where(.discover-section) .issue-fit {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.4;
@@ -2142,7 +2142,7 @@ button:focus-visible {
 
 /* Track Issue button */
 
-.discover-dashboard .issue-card .track-issue-button {
+.discover-dashboard :where(.discover-section) .issue-card .track-issue-button {
     font-size: 15px;
     font-weight: 500;
     line-height: 1.4;
@@ -2156,8 +2156,8 @@ button:focus-visible {
 
 /* View Details link */
 
-.discover-dashboard .issue-details-link,
-.discover-dashboard .issue-details-unavailable {
+.discover-dashboard :where(.discover-section) .issue-details-link,
+.discover-dashboard :where(.discover-section) .issue-details-unavailable {
     font-size: 15px;
     font-weight: 600;
     line-height: 1.5;
@@ -2181,34 +2181,34 @@ button:focus-visible {
 
 /* Matching loading skeletons */
 
-.discover-dashboard .issue-card.issue-card-skeleton {
+.discover-dashboard :where(.discover-section) .issue-card.issue-card-skeleton {
     min-height: 140px;
     padding: 20px 22px;
 }
 
-.discover-dashboard .skeleton-repository {
+.discover-dashboard :where(.discover-section) .skeleton-repository {
     height: 14px;
 }
 
-.discover-dashboard .skeleton-title {
+.discover-dashboard :where(.discover-section) .skeleton-title {
     height: 20px;
 }
 
-.discover-dashboard .skeleton-line:first-child {
+.discover-dashboard :where(.discover-section) .skeleton-line:first-child {
     height: 16px;
 }
 
-.discover-dashboard .skeleton-label,
-.discover-dashboard .skeleton-label-small {
+.discover-dashboard :where(.discover-section) .skeleton-label,
+.discover-dashboard :where(.discover-section) .skeleton-label-small {
     height: 24px;
 }
 
-.discover-dashboard .skeleton-fit {
+.discover-dashboard :where(.discover-section) .skeleton-fit {
     height: 29px;
     width: 78px;
 }
 
-.discover-dashboard .issue-card-skeleton::before {
+.discover-dashboard :where(.discover-section) .issue-card-skeleton::before {
     height: 40px;
     width: 125px;
 }
@@ -2216,35 +2216,35 @@ button:focus-visible {
 /* Responsive typography */
 
 @media (max-width: 1100px) {
-    .discover-dashboard .issue-card-title {
+    .discover-dashboard :where(.discover-section) .issue-card-title {
         font-size: 18px;
     }
 
-    .discover-dashboard .issue-card {
+    .discover-dashboard :where(.discover-section) .issue-card {
         column-gap: 12px;
     }
 
-    .discover-dashboard .issue-confidence {
+    .discover-dashboard :where(.discover-section) .issue-confidence {
         font-size: 13px;
         white-space: normal;
     }
 }
 
 @media (max-width: 600px) {
-    .discover-dashboard .issue-card,
-    .discover-dashboard .issue-card.issue-card-skeleton {
+    .discover-dashboard :where(.discover-section) .issue-card,
+    .discover-dashboard :where(.discover-section) .issue-card.issue-card-skeleton {
         padding: 18px;
     }
 
-    .discover-dashboard .issue-card-title {
+    .discover-dashboard :where(.discover-section) .issue-card-title {
         font-size: 18px;
     }
 
-    .discover-dashboard .issue-card-description {
+    .discover-dashboard :where(.discover-section) .issue-card-description {
         font-size: 15px;
     }
 
-    .discover-dashboard .issue-repository {
+    .discover-dashboard :where(.discover-section) .issue-repository {
         font-size: 13px;
     }
 }
@@ -2354,7 +2354,7 @@ button:focus-visible {
 
 @media (min-width: 901px) {
 
-    .discover-dashboard .issue-card {
+    .discover-dashboard :where(.discover-section) .issue-card {
         grid-template-columns:
             auto
             minmax(0, 1fr)
@@ -2373,8 +2373,8 @@ button:focus-visible {
 
     /* Fit Score — top left */
 
-    .discover-dashboard .issue-fit,
-    .discover-dashboard .skeleton-fit {
+    .discover-dashboard :where(.discover-section) .issue-fit,
+    .discover-dashboard :where(.discover-section) .skeleton-fit {
         grid-column: 1;
         grid-row: 1;
 
@@ -2384,8 +2384,8 @@ button:focus-visible {
 
     /* Repository beside Fit Score */
 
-    .discover-dashboard .issue-repository,
-    .discover-dashboard .skeleton-repository {
+    .discover-dashboard :where(.discover-section) .issue-repository,
+    .discover-dashboard :where(.discover-section) .skeleton-repository {
         grid-column: 2 / 5;
         grid-row: 1;
 
@@ -2394,23 +2394,23 @@ button:focus-visible {
 
     /* Issue title */
 
-    .discover-dashboard .issue-card-title,
-    .discover-dashboard .skeleton-title {
+    .discover-dashboard :where(.discover-section) .issue-card-title,
+    .discover-dashboard :where(.discover-section) .skeleton-title {
         grid-column: 1 / 5;
         grid-row: 2;
     }
 
     /* Description */
 
-    .discover-dashboard .issue-card-description,
-    .discover-dashboard .skeleton-line:first-child {
+    .discover-dashboard :where(.discover-section) .issue-card-description,
+    .discover-dashboard :where(.discover-section) .skeleton-line:first-child {
         grid-column: 1 / 5;
         grid-row: 3;
 
         width: 100%;
     }
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card:has(.issue-card-labels)
     .issue-card-description {
         width: 68%;
@@ -2418,8 +2418,8 @@ button:focus-visible {
 
     /* Issue labels */
 
-    .discover-dashboard .issue-card-labels,
-    .discover-dashboard .skeleton-labels {
+    .discover-dashboard :where(.discover-section) .issue-card-labels,
+    .discover-dashboard :where(.discover-section) .skeleton-labels {
         grid-column: 1 / 5;
         grid-row: 3;
 
@@ -2429,8 +2429,8 @@ button:focus-visible {
 
     /* Track Issue — top right */
 
-    .discover-dashboard .issue-card .track-issue-button,
-    .discover-dashboard .issue-card-skeleton::before {
+    .discover-dashboard :where(.discover-section) .issue-card .track-issue-button,
+    .discover-dashboard :where(.discover-section) .issue-card-skeleton::before {
         grid-column: 5;
         grid-row: 1;
 
@@ -2442,9 +2442,9 @@ button:focus-visible {
 
     /* View Details — directly below Track Issue */
 
-    .discover-dashboard .issue-details-link,
-    .discover-dashboard .issue-details-unavailable,
-    .discover-dashboard .skeleton-details {
+    .discover-dashboard :where(.discover-section) .issue-details-link,
+    .discover-dashboard :where(.discover-section) .issue-details-unavailable,
+    .discover-dashboard :where(.discover-section) .skeleton-details {
         grid-column: 5;
         grid-row: 2;
 
@@ -2456,9 +2456,9 @@ button:focus-visible {
 
     /* Difficulty — bottom left */
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card-meta > span:first-child,
-    .discover-dashboard .skeleton-card-meta
+    .discover-dashboard :where(.discover-section) .skeleton-card-meta
     .skeleton-meta:first-child {
         grid-column: 1 / 3;
         grid-row: 4;
@@ -2473,8 +2473,8 @@ button:focus-visible {
 
     /* Confidence and evidence — bottom center */
 
-    .discover-dashboard .issue-confidence,
-    .discover-dashboard .skeleton-confidence {
+    .discover-dashboard :where(.discover-section) .issue-confidence,
+    .discover-dashboard :where(.discover-section) .skeleton-confidence {
         grid-column: 3;
         grid-row: 4;
 
@@ -2488,9 +2488,9 @@ button:focus-visible {
 
     /* Updated date — bottom right */
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card-meta > span:last-child,
-    .discover-dashboard .skeleton-card-meta
+    .discover-dashboard :where(.discover-section) .skeleton-card-meta
     .skeleton-meta:last-child {
         grid-column: 4 / 6;
         grid-row: 4;
@@ -2505,7 +2505,7 @@ button:focus-visible {
 
     /* Subtle metadata separator */
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card:not(.issue-card-skeleton)::after {
         content: "";
 
@@ -2523,7 +2523,7 @@ button:focus-visible {
 
     /* Matching loading skeleton dimensions */
 
-    .discover-dashboard .issue-card.issue-card-skeleton {
+    .discover-dashboard :where(.discover-section) .issue-card.issue-card-skeleton {
         min-height: 150px;
         padding: 18px 22px;
     }
@@ -2533,16 +2533,16 @@ button:focus-visible {
 
 @media (max-width: 900px) {
 
-    .discover-dashboard .issue-fit,
-    .discover-dashboard .skeleton-fit {
+    .discover-dashboard :where(.discover-section) .issue-fit,
+    .discover-dashboard :where(.discover-section) .skeleton-fit {
         grid-column: 1;
         grid-row: 1;
 
         justify-self: start;
     }
 
-    .discover-dashboard .issue-repository,
-    .discover-dashboard .skeleton-repository {
+    .discover-dashboard :where(.discover-section) .issue-repository,
+    .discover-dashboard :where(.discover-section) .skeleton-repository {
         grid-column: 2 / -1;
         grid-row: 1;
 
@@ -2553,17 +2553,17 @@ button:focus-visible {
 
 @media (min-width: 901px) {
 
-    .discover-dashboard .issue-card {
+    .discover-dashboard :where(.discover-section) .issue-card {
         row-gap: 14px;
     }
 
-    .discover-dashboard
+    .discover-dashboard :where(.discover-section)
     .issue-card:not(.issue-card-skeleton)::after {
         transform: translateY(-3px);
     }
 
-    .discover-dashboard .issue-card-meta > span,
-    .discover-dashboard .issue-confidence {
+    .discover-dashboard :where(.discover-section) .issue-card-meta > span,
+    .discover-dashboard :where(.discover-section) .issue-confidence {
         padding-top: 6px;
     }
 }
@@ -5935,4 +5935,954 @@ html[data-theme="light"]
         grid-template-columns: minmax(340px, 1fr) minmax(0, 2.25fr);
         gap: 22px;
     }
+}
+
+/* ==========================================================
+   FINAL UI POLISH — SEARCH, PROFILE FORM AND ISSUE DETAILS
+   ========================================================== */
+
+/* Search results use the original three-column card grid.
+   Horizontal cards are now scoped to the recommendations section. */
+.discover-dashboard .explore-results .discover-issue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.explore-results .issue-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 365px;
+    padding: 22px;
+}
+
+.explore-results .issue-card-top,
+.explore-results .issue-card-meta,
+.explore-results .issue-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+}
+
+.explore-results .issue-repository {
+    flex: 1 1 140px;
+    min-width: 0;
+    font-size: 14px;
+    color: var(--os-secondary);
+    overflow-wrap: anywhere;
+}
+
+.explore-results .issue-fit {
+    flex-shrink: 0;
+    color: var(--os-green);
+    border-color: var(--os-green);
+    font-size: 14px;
+    padding: 5px 10px;
+}
+
+.explore-results .issue-card-title {
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 16px 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.explore-results .issue-card-description {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 16px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.explore-results .issue-card-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 16px;
+}
+
+.explore-results .issue-label {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.explore-results .issue-card-meta {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--os-border);
+    color: var(--os-secondary);
+    font-size: 14px;
+}
+
+.explore-results .issue-card-footer {
+    margin-top: 12px;
+}
+
+.explore-results .issue-confidence,
+.explore-results .issue-details-unavailable {
+    color: var(--os-secondary);
+    font-size: 13px;
+}
+
+.explore-results .issue-details-link {
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.explore-results .issue-card > .track-issue-control,
+.explore-results .issue-card > .track-issue-button {
+    margin-top: 16px;
+    align-self: flex-start;
+}
+
+.explore-results .track-issue-button {
+    min-height: 42px;
+    font-size: 15px;
+}
+
+.explore-results .issue-card.issue-card-skeleton {
+    display: flex;
+    flex-direction: column;
+    min-height: 365px;
+    padding: 22px;
+}
+
+.explore-results .skeleton-card-meta > *,
+.explore-results .skeleton-card-footer > *,
+.explore-results .skeleton-labels > * {
+    min-width: 0;
+}
+
+@media (max-width: 899px) {
+    .discover-dashboard .explore-results .discover-issue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .discover-dashboard .explore-results .discover-issue-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .explore-results .issue-card {
+        min-height: auto;
+        padding: 18px;
+    }
+    .explore-results .issue-card.issue-card-skeleton {
+        min-height: 330px;
+        padding: 18px;
+    }
+}
+
+/* Edit Profile: compensate locally for the compact desktop density.
+   The profile dashboard and all other pages retain their existing scale. */
+.onboarding-card .intro .subtitle {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.onboarding-card .form-section h2 {
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+}
+
+.onboarding-card .section-description,
+.onboarding-card .hours-input span {
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--os-secondary);
+}
+
+.onboarding-card :is(.checkbox-option, .radio-option) {
+    min-height: 48px;
+    padding: 11px 13px;
+    gap: 10px;
+}
+
+.onboarding-card :is(.checkbox-option, .radio-option) span {
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.onboarding-card :is(.checkbox-option, .radio-option) input {
+    width: 18px;
+    height: 18px;
+}
+
+.onboarding-card select,
+.onboarding-card .hours-input input {
+    min-height: 48px;
+    font-size: 17px;
+}
+
+.onboarding-card .details-grid {
+    row-gap: 22px;
+    padding-bottom: 24px;
+}
+
+.onboarding-card .skills-section {
+    margin-bottom: 26px;
+}
+
+.onboarding-card :is(.field-error, .success-message) {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.onboarding-card .save-profile-button {
+    height: 50px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #142019;
+    margin-top: 20px;
+}
+
+/* Issue Details: align header, content, sidebar and the generated report
+   with the same page edges as Discover and My Contributions. */
+.app-shell.app-page-details .app-content {
+    width: 90%;
+    max-width: none;
+    min-width: 0;
+    padding-inline: 0;
+}
+
+.app-content .issue-details-page {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding-inline: 0;
+}
+
+.issue-details-page .issue-details-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 28%);
+    gap: 22px;
+    align-items: start;
+}
+
+.issue-details-page :is(.issue-details-main, .issue-details-sidebar) {
+    gap: 22px;
+}
+
+.issue-details-page :is(.issue-details-meta, .issue-fit-breakdown-row,
+    .issue-fit-breakdown-row strong, .issue-fit-meta > span,
+    .issue-comment-header time) {
+    font-size: 15px;
+}
+
+.issue-details-page :is(.issue-markdown, .issue-muted,
+    .intelli-analysis-description, .intelli-analysis-features li) {
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.issue-details-page .issue-markdown pre {
+    white-space: pre;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.issue-details-page .issue-markdown pre code {
+    font-size: .92em;
+}
+
+.issue-details-page .intelli-analysis-button:not(:disabled) {
+    color: #142019;
+    font-weight: 700;
+}
+
+#intelli-analysis-report-root:not(:empty) {
+    margin-top: 22px;
+}
+
+#intelli-analysis-report-root > :is(.iaw-workspace, .intelli-report-layout) {
+    margin-top: 0;
+}
+
+.issue-details-page .iaw-workspace {
+    font-size: 16px;
+}
+
+.iaw-workspace :is(.iaw-small, .iaw-metric span,
+    .iaw-file-label, .iaw-file-heading code,
+    .iaw-file p, .iaw-button, .iaw-preparation-row p,
+    .iaw-roadmap-step p, .iaw-evidence-group p,
+    .iaw-evidence-item strong, .iaw-evidence-item > span,
+    .iaw-evidence-list, .iaw-footer, .iaw-text-button) {
+    font-size: 14px;
+}
+
+.iaw-workspace :is(.iaw-metric strong, .iaw-roadmap-step strong) {
+    font-size: 17px;
+}
+
+.iaw-workspace .iaw-eyebrow {
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .issue-details-page .issue-details-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 620px) {
+    .app-shell.app-page-details .app-content {
+        width: 92%;
+    }
+    .issue-details-page :is(.issue-details-meta, .issue-fit-meta > span) {
+        font-size: 13px;
+    }
+    .onboarding-card .form-section h2 {
+        font-size: 17px;
+    }
+    .onboarding-card :is(.checkbox-option, .radio-option) span {
+        font-size: 15px;
+    }
+}
+
+/* Light theme: replace dark-only issue detail surfaces and text with
+   coherent light palette values, preserving semantic status colors. */
+html[data-theme="light"] .issue-details-page {
+    --issue-background: #f5f8f3;
+    --issue-surface: #ffffff;
+    --issue-border: #c8d4c4;
+    --issue-text: #152019;
+    --issue-muted: #505d53;
+    --issue-accent: #367a18;
+
+    color: var(--issue-text);
+}
+
+html[data-theme="light"] .issue-details-page :is(.issue-details-header,
+    .issue-details-panel, .intelli-analysis-panel) {
+    background: var(--issue-surface);
+    border-color: var(--issue-border);
+    box-shadow: 0 3px 10px rgba(40, 65, 32, .08),
+                0 1px 2px rgba(40, 65, 32, .04);
+}
+
+html[data-theme="light"] .issue-details-page :is(.issue-details-meta,
+    .issue-muted, .issue-fit-score span, .issue-fit-breakdown-row,
+    .issue-comment-header time, .intelli-analysis-features li,
+    .intelli-analysis-note) {
+    color: var(--issue-muted);
+}
+
+html[data-theme="light"] .issue-details-page :is(.issue-details-eyebrow,
+    .issue-fit-breakdown-row strong, .issue-comment-header strong,
+    .intelli-analysis-panel h2::before, .intelli-analysis-features li::before) {
+    color: var(--issue-accent);
+}
+
+html[data-theme="light"] .issue-details-page .issue-details-panel a:not(.issue-open-button) {
+    color: var(--issue-accent);
+}
+
+html[data-theme="light"] .issue-details-page .issue-state-open {
+    background: #e8f6dc;
+    color: #367a18;
+    border-color: #c5ddb3;
+}
+
+html[data-theme="light"] .issue-details-page .issue-state-closed {
+    background: #f3eafb;
+    color: #7136a0;
+    border-color: #dfcceb;
+}
+
+html[data-theme="light"] .issue-details-page .issue-open-button {
+    background: linear-gradient(110deg, #a9eb42, #96df30);
+    border-color: #98d43b;
+    color: #142019;
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown {
+    color: #39483d;
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown strong {
+    color: var(--issue-text);
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown code {
+    background: #eaf2e5;
+    color: #285b17;
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown pre {
+    background: #f1f5ef;
+    border-color: var(--issue-border);
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown pre code {
+    background: transparent;
+    color: #25352a;
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown blockquote {
+    background: #eef6e8;
+    color: var(--issue-muted);
+    border-left-color: #78b544;
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown :is(h2, hr, td, th) {
+    border-color: var(--issue-border);
+}
+
+html[data-theme="light"] .issue-details-page .issue-markdown th {
+    background: #edf3e9;
+    color: var(--issue-text);
+}
+
+html[data-theme="light"] .issue-details-page .issue-comment {
+    background: #f7faf5;
+    border-color: var(--issue-border);
+}
+
+html[data-theme="light"] .issue-details-page :is(.issue-comment-header,
+    .intelli-analysis-features) {
+    border-color: var(--issue-border);
+}
+
+html[data-theme="light"] .issue-details-page :is(.issue-fit-score,
+    .issue-fit-meta > span) {
+    background: #edf6e7;
+    border-color: #c8dabd;
+    color: #367a18;
+}
+
+html[data-theme="light"] .issue-details-page .issue-fit-progress {
+    background: #e0e9db;
+}
+
+html[data-theme="light"] .issue-details-page .issue-fit-progress-fill {
+    background: linear-gradient(90deg, #478b25, #88c63a);
+}
+
+html[data-theme="light"] .issue-details-page :is(.intelli-analysis-status, .intelli-analysis-success) {
+    background: #edf6e7;
+    border-color: #c5ddb3;
+    color: #367a18;
+}
+
+html[data-theme="light"] .issue-details-page .intelli-analysis-error {
+    background: #fff0ee;
+    border-color: #e8b8b1;
+    color: #a0271c;
+}
+
+html[data-theme="light"] .issue-details-page .intelli-analysis-error p,
+html[data-theme="light"] .issue-details-page .track-issue-feedback--error {
+    color: #a0271c !important;
+}
+
+html[data-theme="light"] .issue-details-page .intelli-analysis-button:not(:disabled) {
+    background: linear-gradient(110deg, #a9eb42, #96df30);
+    border-color: #98d43b;
+    color: #142019;
+}
+
+/* Generated Intelli Analysis workspace: tokens are local to the
+   component so the rest of the approved theme is unaffected. */
+html[data-theme="light"] .iaw-workspace {
+    --iaw-background: #f5f8f3;
+    --iaw-panel: #ffffff;
+    --iaw-surface: #edf3e9;
+    --iaw-border: #c8d4c4;
+    --iaw-text: #152019;
+    --iaw-muted: #505d53;
+    --iaw-accent: #367a18;
+    --iaw-warning: #895b0a;
+
+    background: var(--iaw-background);
+    color: var(--iaw-text);
+    border-color: var(--iaw-border);
+}
+
+html[data-theme="light"] .iaw-workspace :is(.iaw-panel, .iaw-metric) {
+    background: var(--iaw-panel);
+    border-color: var(--iaw-border);
+}
+
+html[data-theme="light"] .iaw-workspace .iaw-progress-track {
+    background: #e0e9db;
+}
+
+html[data-theme="light"] .iaw-workspace :is(.iaw-effort-min, .iaw-progress-fill) {
+    background: #77b93b;
+}
+
+html[data-theme="light"] .iaw-workspace .iaw-effort-max {
+    background: #bddc9b;
+}
+
+html[data-theme="light"] .iaw-workspace .iaw-step-completed {
+    background: #edf6e7;
+    border-color: #b9d2aa;
+}
+
+html[data-theme="light"] .iaw-workspace .iaw-investigation {
+    border-color: #dfc98d;
+}
+
+html[data-theme="light"] .iaw-workspace p.iaw-positive {
+    color: var(--iaw-accent) !important;
+}
+
+html[data-theme="light"] .iaw-workspace p.iaw-warning-text {
+    color: var(--iaw-warning) !important;
+}
+
+/* Also theme the older report component, should it be rendered. */
+html[data-theme="light"] .iar-report {
+    --iar-background: #f5f8f3;
+    --iar-surface: #ffffff;
+    --iar-border: #c8d4c4;
+    --iar-text: #152019;
+    --iar-muted: #505d53;
+    --iar-green: #367a18;
+    --iar-yellow: #895b0a;
+    --iar-red: #a0271c;
+
+    background: var(--iar-background);
+    color: var(--iar-text);
+    border-color: var(--iar-border);
+}
+
+html[data-theme="light"] .intelli-report-layout > .iar-report {
+    background: var(--iar-background);
+    color: var(--iar-text);
+    border-color: var(--iar-border);
+}
+
+html[data-theme="light"] .iar-report :is(.iar-section,
+    .iar-overview-recommendation, .iar-overview-metric, .iar-profile-skills) {
+    background: var(--iar-surface);
+    border-color: var(--iar-border);
+}
+
+html[data-theme="light"] .iar-report :is(.iar-small-label,
+    .iar-overview-metric span, .iar-overview-recommendation p,
+    .iar-simple-files p, .iar-footer) {
+    color: var(--iar-muted);
+}
+
+html[data-theme="light"] .iar-report :is(.iar-overview-metric strong,
+    .iar-overview-recommendation h3, .iar-simple-files code) {
+    color: var(--iar-text);
+}
+
+html[data-theme="light"] .iar-report :is(.iar-tabs, .iar-simple-files li) {
+    background: #edf3e9;
+    border-color: var(--iar-border);
+}
+
+html[data-theme="light"] .iar-report .iar-tab {
+    color: var(--iar-muted);
+}
+
+html[data-theme="light"] .iar-report :is(.iar-method, .iar-skill-chips span,
+    .iar-tab:hover, .iar-tab.iar-tab-active) {
+    background: #e8f6dc;
+    color: var(--iar-green);
+    border-color: #c5ddb3;
+}
+
+html[data-theme="light"] .intelli-report-layout .iar-details,
+html[data-theme="light"] .intelli-report-layout .iar-footer {
+    border-color: var(--iar-border);
+}
+
+html[data-theme="light"] .intelli-report-layout .iar-details summary {
+    color: var(--iar-green);
+}
+
+/* Final readability and light-theme motion refinements */
+
+.issue-details-page .iaw-workspace {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.iaw-workspace :is(.iaw-small, .iaw-metric span, .iaw-file-label,
+    .iaw-effort-main span, .iaw-roadmap-count, .iaw-footer,
+    .iaw-copy-error, .iaw-text-button, .iaw-button) {
+    font-size: 15px;
+}
+
+.iaw-workspace :is(.iaw-file-heading code, .iaw-file p,
+    .iaw-preparation-row p, .iaw-roadmap-step p, .iaw-question,
+    .iaw-evidence-group p, .iaw-evidence-item strong,
+    .iaw-evidence-item > span, .iaw-evidence-list,
+    .iaw-evidence-drawer > summary, .iaw-evidence-group > summary) {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.iaw-workspace h4 {
+    font-size: 16px;
+    line-height: 1.45;
+}
+
+.iaw-workspace .iaw-panel h3 {
+    font-size: 18px;
+}
+
+.iaw-workspace :is(.iaw-metric strong, .iaw-roadmap-step strong) {
+    font-size: 18px;
+}
+
+.my-contributions-page :is(.contribution-metric-label,
+    .contribution-metric-description, .distribution-heading > span,
+    .distribution-legend-item, .contribution-repository,
+    .contribution-issue-number, .contribution-dates span,
+    .contribution-control-label, .contribution-results-count,
+    .contributions-status-note, .dashboard-stale-message) {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.my-contributions-page .distribution-legend-item strong {
+    font-size: 16px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.my-contributions-page .contribution-status {
+    font-size: 14px;
+}
+
+.my-contributions-page .contribution-dates strong {
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.my-contributions-page .contribution-control-label select {
+    font-size: 16px;
+}
+
+.my-contributions-page :is(.contribution-details-link,
+    .contribution-github-link, .contribution-remove-button,
+    .contributions-refresh-button) {
+    font-size: 15px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html[data-theme="light"] .app-shell:not(.app-page-contributions) .app-background::before {
+        background-image: url("./assets/openscout-light-waves.svg") !important;
+        animation: none !important;
+        transform: none !important;
+        will-change: auto;
+    }
+}
+
+html[data-theme="light"] :is(.issue-fit, .issue-fit-score) {
+    border: 1.5px solid #70954f !important;
+}
+
+html[data-theme="dark"] :is(.issue-fit, .issue-fit-score) {
+    border: 1.5px solid #789f44 !important;
+}
+
+html[data-theme="light"] {
+    --os-danger-surface: #fff4f3;
+    --os-danger-border: #e3b6b6;
+    --os-danger-heading: #99272e;
+    --os-danger-text: #6c3338;
+    --os-success-surface: #edf6e7;
+    --os-success-border: #b9d2aa;
+    --os-success-text: #285b17;
+    --os-warning-surface: #fff8e7;
+    --os-warning-border: #e5cf94;
+    --os-warning-text: #79500a;
+    --os-disabled-surface: #f2f5f0;
+    --os-disabled-text: #526454;
+}
+
+html[data-theme="light"] body {
+    color-scheme: light;
+}
+
+.my-contributions-page .contribution-confirmation h4,
+.my-contributions-page .contribution-action-error strong {
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.my-contributions-page :is(.contribution-confirmation, .contribution-action-error) p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+html[data-theme="light"] .app-content :is(.contribution-confirmation,
+    .contribution-action-error, .contributions-error, .discover-error,
+    .issue-details-error, .intelli-analysis-error) {
+    background: var(--os-danger-surface) !important;
+    border-color: var(--os-danger-border) !important;
+    color: var(--os-danger-text) !important;
+}
+
+html[data-theme="light"] .app-content :is(.contribution-confirmation,
+    .contribution-action-error, .contributions-error, .discover-error,
+    .issue-details-error, .intelli-analysis-error) :is(h2, h3, h4, strong) {
+    color: var(--os-danger-heading) !important;
+}
+
+html[data-theme="light"] .app-content :is(.contribution-confirmation,
+    .contribution-action-error, .contributions-error, .discover-error,
+    .issue-details-error, .intelli-analysis-error) p {
+    color: var(--os-danger-text) !important;
+}
+
+html[data-theme="light"] .app-content .contributions-error-icon {
+    background: #f9e1df;
+    color: var(--os-danger-heading);
+}
+
+html[data-theme="light"] .app-content :is(.contributions-error,
+    .discover-error, .issue-details-error) button {
+    background: #ffffff !important;
+    border: 1px solid #c8d4c4 !important;
+    color: #285b17 !important;
+}
+
+html[data-theme="light"] .app-content :is(.contributions-error,
+    .discover-error, .issue-details-error) button:hover:not(:disabled) {
+    background: #e9f5e2 !important;
+    border-color: #95b882 !important;
+    color: #285b17 !important;
+}
+
+.issue-details-status {
+    background: var(--card-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    line-height: 1.6;
+}
+
+.issue-details-status h2 {
+    margin: 0 0 10px;
+}
+
+.issue-details-status p {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+}
+
+.issue-details-status button {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    border-radius: 8px;
+    min-height: 42px;
+    padding: 9px 16px;
+    margin: 0 14px 4px 0;
+}
+
+.issue-details-status button:hover {
+    background: var(--primary-hover);
+    border-color: var(--primary);
+}
+
+.issue-details-status a,
+.app-content > section > a {
+    color: var(--primary);
+}
+
+html[data-theme="dark"] .issue-details-error {
+    background: #2c2020;
+    border-color: #794646;
+    color: #ffd0d0;
+}
+
+html[data-theme="dark"] .issue-details-error p {
+    color: #f0c9c9;
+}
+
+html[data-theme="light"] .app-content :is(.intelli-analysis-status,
+    .intelli-analysis-success) {
+    background: var(--os-success-surface) !important;
+    border-color: var(--os-success-border) !important;
+    color: var(--os-success-text) !important;
+}
+
+html[data-theme="light"] .app-content :is(.intelli-analysis-status,
+    .intelli-analysis-success) :is(strong, p) {
+    color: var(--os-success-text) !important;
+}
+
+html[data-theme="light"] .app-content :is(.field-error,
+    .track-issue-feedback--error) {
+    color: var(--os-danger-heading) !important;
+}
+
+html[data-theme="light"] .app-content :is(.success-message,
+    .track-issue-feedback--success) {
+    color: var(--os-success-text) !important;
+}
+
+html[data-theme="light"] .app-content .dashboard-stale-message {
+    color: var(--os-warning-text) !important;
+}
+
+html[data-theme="light"] .app-content .track-issue-button--tracked:disabled {
+    background: var(--os-success-surface) !important;
+    border-color: var(--os-success-border) !important;
+    color: var(--os-success-text) !important;
+    opacity: 1;
+}
+
+html[data-theme="light"] .app-content :is(.metric-loading, .contribution-skeleton-card .skeleton) {
+    background: #c6d3c2 !important;
+}
+
+html[data-theme="light"] .app-content .contribution-metrics-grid > * .metric-loading {
+    color: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .metric-loading {
+        animation: none !important;
+    }
+}
+
+html[data-theme="light"] .os-profile-dashboard .os-profile-summary-state {
+    color: var(--os-secondary);
+}
+
+html[data-theme="light"] .os-profile-dashboard .os-profile-summary-state[role="alert"] > p {
+    color: var(--os-danger-heading) !important;
+}
+
+html[data-theme="light"] .os-profile-dashboard .os-profile-secondary-button {
+    background: #ffffff;
+    border-color: var(--os-border);
+    color: #285b17;
+}
+
+html[data-theme="light"] .os-profile-dashboard .os-profile-secondary-button:hover:not(:disabled) {
+    background: #e9f5e2;
+    border-color: #95b882;
+    color: #285b17;
+}
+
+html[data-theme="light"] .os-profile-dashboard .os-profile-dashboard-link {
+    color: var(--os-green);
+}
+
+html[data-theme="light"] .os-profile-dashboard .os-profile-dashboard-link:hover {
+    color: #285b17;
+}
+
+html[data-theme="light"] .app-content .contributions-primary-link {
+    background: linear-gradient(110deg, #a9eb42, #96df30);
+    color: #142019;
+    border-color: #98d43b;
+}
+
+html[data-theme="light"] .app-content .contributions-primary-link:hover {
+    background: #a9eb42;
+    color: #142019;
+}
+
+html[data-theme="dark"] .app-content :is(.explore-search-form button[type="submit"],
+    .save-profile-button, .discover-load-more button, .intelli-analysis-button) {
+    color: #142019;
+}
+
+html[data-theme="light"] .app-content :is(
+    .explore-search-form button, .explore-search-form select,
+    .discover-refresh-button, .discover-error button, .discover-load-more button,
+    .explore-pagination button, .track-issue-button, .save-profile-button,
+    .onboarding-card select, .os-profile-secondary-button,
+    .contributions-refresh-button, .contribution-remove-button,
+    .contribution-control-label select, .contributions-error button,
+    .intelli-analysis-button
+):disabled:not(.track-issue-button--tracked) {
+    opacity: 1;
+    background: var(--os-disabled-surface) !important;
+    color: var(--os-disabled-text) !important;
+    border-color: var(--os-border) !important;
+}
+
+html[data-theme="light"] .app-content .intelli-analysis-button:disabled {
+    color: #526454 !important;
+}
+
+html[data-theme="light"] .app-content .intelli-analysis-button:disabled .intelli-analysis-spinner {
+    border-color: #b2c0af;
+    border-top-color: #285b17;
+}
+
+html[data-theme="light"] .iar-report :is(.iar-method, .iar-skill-chips span) {
+    background: var(--os-success-surface);
+    color: var(--os-success-text);
+    border-color: var(--os-success-border);
+}
+
+html[data-theme="light"] .iar-report .iar-tab {
+    background: transparent;
+    color: var(--iar-text);
+}
+
+html[data-theme="light"] .iar-report .iar-tab:hover {
+    background: #e4eddf;
+    color: #285b17;
+}
+
+html[data-theme="light"] .iar-report .iar-tab.iar-tab-active {
+    background: #deefcf;
+    border-color: #b4ce9d;
+    color: #285b17;
+}
+
+html[data-theme="light"] .iar-report :is(.iar-details, .iar-footer, .iar-section) {
+    border-color: var(--iar-border);
+}
+
+html[data-theme="light"] .iar-report .iar-details summary {
+    color: var(--iar-green);
+}
+
+html[data-theme="light"] .iar-report .iar-evidence-warning {
+    background: var(--os-warning-surface);
+    border-color: var(--os-warning-border);
+    color: var(--os-warning-text);
+}
+
+html[data-theme="light"] .iar-report .iar-evidence-warning :is(strong, p),
+html[data-theme="light"] .iar-report :is(.iar-warning h4, .iar-inferred-heading) {
+    color: var(--os-warning-text) !important;
+}
+
+html[data-theme="light"] .iar-report :is(.iar-positive h4, .iar-verified-heading) {
+    color: var(--os-success-text) !important;
+}
+
+html[data-theme="light"] .iar-report .iar-negative h4 {
+    color: var(--os-danger-heading) !important;
+}
+
+html[data-theme="light"] .iar-report .iar-notice {
+    color: var(--iar-muted) !important;
+}
+
+html[data-theme="light"] .iaw-workspace .iaw-roadmap-step input {
+    accent-color: var(--iaw-accent);
 }

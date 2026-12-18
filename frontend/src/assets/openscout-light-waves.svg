@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#6ac7b6" stop-opacity=".58" />
+      <stop offset="1" stop-color="#bde9df" stop-opacity=".18" />
+    </linearGradient>
+    <linearGradient id="lime" x1="1" y1="0" x2="0" y2="1">
+      <stop stop-color="#c5d783" stop-opacity=".55" />
+      <stop offset="1" stop-color="#edf2c8" stop-opacity=".15" />
+    </linearGradient>
+  </defs>
+  <g>
+    <animateTransform attributeName="transform" type="translate"
+      dur="7s" repeatCount="indefinite" calcMode="spline"
+      keyTimes="0;0.25;0.5;0.75;1"
+      keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1"
+      values="0 0;-19 13;16 -18;21 9;0 0" />
+  <path d="M0 590 C130 740 250 680 390 780 S620 860 790 900 L0 900 Z" fill="url(#mint)">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.33 0.52 0.67 1;0.33 0 0.67 0.48;0.33 0.52 0.67 1;0.33 0 0.67 0.48" values="M0 590 C130 740 250 680 390 780 S620 860 790 900 L0 900 Z;M 0 590 C 130 682 250 730 390 780 S 620 832 790 900 L 0 900 Z;M0 590 C130 740 250 680 390 780 S620 860 790 900 L0 900 Z;M 0 590 C 130 798 250 630 390 780 S 620 888 790 900 L 0 900 Z;M0 590 C130 740 250 680 390 780 S620 860 790 900 L0 900 Z" />
+  </path>
+  <path d="M0 660 C140 800 280 740 420 830 S620 885 740 900 L0 900 Z" fill="#84d1c2" fill-opacity=".35">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.33 0.52 0.67 1;0.33 0 0.67 0.48;0.33 0.52 0.67 1;0.33 0 0.67 0.48" values="M0 660 C140 800 280 740 420 830 S620 885 740 900 L0 900 Z;M 0 660 C 140 748 280 786 420 830 S 620 860 740 900 L 0 900 Z;M0 660 C140 800 280 740 420 830 S620 885 740 900 L0 900 Z;M 0 660 C 140 852 280 694 420 830 S 620 910 740 900 L 0 900 Z;M0 660 C140 800 280 740 420 830 S620 885 740 900 L0 900 Z" />
+  </path>
+  <path d="M0 625 C140 775 260 710 405 810 S620 880 760 900" fill="none" stroke="#4dafa0" stroke-opacity=".65" stroke-width="2">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.33 0.52 0.67 1;0.33 0 0.67 0.48;0.33 0.52 0.67 1;0.33 0 0.67 0.48" values="M0 625 C140 775 260 710 405 810 S620 880 760 900;M 0 625 C 140 720 260 758 405 810 S 620 853 760 900;M0 625 C140 775 260 710 405 810 S620 880 760 900;M 0 625 C 140 830 260 662 405 810 S 620 907 760 900;M0 625 C140 775 260 710 405 810 S620 880 760 900" />
+  </path>
+  <path d="M0 710 C150 840 310 785 480 875" fill="none" stroke="#68bfb1" stroke-opacity=".5" stroke-width="1.5">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.33 0.52 0.67 1;0.33 0 0.67 0.48;0.33 0.52 0.67 1;0.33 0 0.67 0.48" values="M0 710 C150 840 310 785 480 875;M 0 710 C 150 792 310 827 480 875;M0 710 C150 840 310 785 480 875;M 0 710 C 150 888 310 743 480 875;M0 710 C150 840 310 785 480 875" />
+  </path>
+  <path d="M890 0 C1065 165 1260 100 1375 245 S1525 345 1600 505 L1600 0 Z" fill="url(#lime)">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.33 0.52 0.67 1;0.33 0 0.67 0.48;0.33 0.52 0.67 1;0.33 0 0.67 0.48" values="M890 0 C1065 165 1260 100 1375 245 S1525 345 1600 505 L1600 0 Z;M 890 0 C 1065 217 1260 52 1375 245 S 1525 375 1600 505 L 1600 0 Z;M890 0 C1065 165 1260 100 1375 245 S1525 345 1600 505 L1600 0 Z;M 890 0 C 1065 113 1260 148 1375 245 S 1525 315 1600 505 L 1600 0 Z;M890 0 C1065 165 1260 100 1375 245 S1525 345 1600 505 L1600 0 Z" />
+  </path>
+  <path d="M1000 0 C1150 150 1300 120 1410 260 S1540 365 1600 455" fill="none" stroke="#a6be58" stroke-opacity=".65" stroke-width="2">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.33 0.52 0.67 1;0.33 0 0.67 0.48;0.33 0.52 0.67 1;0.33 0 0.67 0.48" values="M1000 0 C1150 150 1300 120 1410 260 S1540 365 1600 455;M 1000 0 C 1150 198 1300 76 1410 260 S 1540 393 1600 455;M1000 0 C1150 150 1300 120 1410 260 S1540 365 1600 455;M 1000 0 C 1150 102 1300 164 1410 260 S 1540 337 1600 455;M1000 0 C1150 150 1300 120 1410 260 S1540 365 1600 455" />
+  </path>
+  <path d="M1110 0 C1265 150 1400 125 1600 345 L1600 0 Z" fill="#d8e6a4" fill-opacity=".38">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.25;0.5;0.75;1" keySplines="0.33 0.52 0.67 1;0.33 0 0.67 0.48;0.33 0.52 0.67 1;0.33 0 0.67 0.48" values="M1110 0 C1265 150 1400 125 1600 345 L1600 0 Z;M 1110 0 C 1265 196 1400 83 1600 345 L 1600 0 Z;M1110 0 C1265 150 1400 125 1600 345 L1600 0 Z;M 1110 0 C 1265 104 1400 167 1600 345 L 1600 0 Z;M1110 0 C1265 150 1400 125 1600 345 L1600 0 Z" />
+  </path>
+  </g>
+</svg>
