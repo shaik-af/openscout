@@ -663,8 +663,8 @@ describe("OpenScout IssueDetailsPage", () => {
     });
 
     await user.click(
-      screen.getByRole("button", {
-        name: /Back/,
+      screen.getByRole("link", {
+        name: /Back to Discover/,
       })
     );
 
@@ -905,8 +905,8 @@ describe("Issue details Intelli Analysis integration", () => {
             apiRequest.mock.calls[1][1].signal;
 
         await user.click(
-            screen.getByRole("button", {
-                name: /Back/
+            screen.getByRole("link", {
+        name: /Back to Discover/
             })
         );
 

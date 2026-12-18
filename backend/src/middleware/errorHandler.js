@@ -27,9 +27,9 @@ function errorHandler(error, req, res, next) {
     console.error("OpenScout API Error:", {
         errorId,
         method: req.method,
-        path: req.originalUrl,
-        message: error.message,
-        stack: error.stack
+        path: req.path,
+        code: error.code || "UNKNOWN_ERROR",
+        status: error.status || 500
     });
 
     let status = Number.isInteger(error.status)

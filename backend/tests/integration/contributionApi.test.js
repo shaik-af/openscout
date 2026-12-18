@@ -22,10 +22,20 @@ test("Contribution API integration", async (t) => {
     await client.query("BEGIN");
 
     const profiles = await client.query(`
-      SELECT id, user_id
-      FROM public.profiles
-      ORDER BY id
-      LIMIT 2
+      INSERT INTO public.profiles (
+        user_id,
+        languages,
+        experience,
+        interests,
+        preferred_difficulty,
+        weekly_hours
+      )
+      VALUES
+        (gen_random_uuid()::text, ARRAY['JavaScript'], 'beginner',
+         ARRAY['web'], 'beginner', 5),
+        (gen_random_uuid()::text, ARRAY['Python'], 'beginner',
+         ARRAY['web'], 'beginner', 5)
+      RETURNING id, user_id
     `);
 
     assert.equal(profiles.rows.length, 2);

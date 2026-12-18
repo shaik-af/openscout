@@ -41,7 +41,7 @@ createRoot(
                 <Routes>
                     <Route
                         path="/"
-                        element={<Navigate to="/discover" replace />}
+                        element={<Navigate to="/profile" state={{ fromStartup: true }} replace />}
                     />
 
                     <Route

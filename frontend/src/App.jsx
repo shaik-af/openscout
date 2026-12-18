@@ -1,3 +1,4 @@
+import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { getClientId } from './clientId'
@@ -669,6 +670,10 @@ function ProfileDashboard({
 // =============================================
 
 function App() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const fromStartup = location.state?.fromStartup === true
+
   const [languages, setLanguages] = useState([])
   const [experience, setExperience] = useState('')
   const [interests, setInterests] = useState([])
@@ -757,6 +762,13 @@ function App() {
       cancelled = true
     }
   }, [checkAttempt])
+
+  useEffect(() => {
+    if (fromStartup && profileStatus === 'returning') {
+      navigate('/discover', { replace: true })
+    }
+  }, [fromStartup, profileStatus, navigate])
+
 
   function toggleSelection(value, current, setter) {
     setter(
@@ -879,6 +891,12 @@ function App() {
         throw new Error(
           result.error || 'Failed to save profile.'
         )
+      }
+
+
+      if (method === 'POST' || profileStatus === 'onboarding') {
+        navigate('/discover', { replace: true })
+        return
       }
 
       setSuccessMessage('Profile saved successfully!')

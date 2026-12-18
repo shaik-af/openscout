@@ -85,7 +85,7 @@ async function getProfile(req, res) {
   try {
     const { userId } = req.query;
 
-    if (!userId) {
+    if (typeof userId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
       return res.status(400).json({
         error: "userId is required"
       });
@@ -116,7 +116,7 @@ async function createProfile(req, res) {
   try {
     const { userId } = req.body;
 
-    if (!userId) {
+    if (typeof userId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
       return res.status(400).json({
         error: "userId is required"
       });
@@ -184,7 +184,7 @@ async function updateProfile(req, res) {
   try {
     const { userId } = req.query;
 
-    if (!userId) {
+    if (typeof userId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userId)) {
       return res.status(400).json({
         error: "userId is required"
       });

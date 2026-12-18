@@ -58,7 +58,7 @@ function verifiedIssueUrl(issue, owner, repo, number) {
 
     if (
       url.protocol === "https:" &&
-      url.hostname === "github.com" &&
+      url.origin === "https://github.com" && !url.username && !url.password &&
       url.pathname === expectedPath
     ) {
       return url.href;

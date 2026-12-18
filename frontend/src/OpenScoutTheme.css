@@ -6886,3 +6886,14 @@ html[data-theme="light"] .iar-report .iar-notice {
 html[data-theme="light"] .iaw-workspace .iaw-roadmap-step input {
     accent-color: var(--iaw-accent);
 }
+
+/* Part 12: Mobile search form accessibility */
+@media (max-width: 600px) {
+    .app-content .explore-search-form {
+        position: static;
+        top: auto;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+}

@@ -1,5 +1,7 @@
 
 import cors from "cors";
+import helmet from "helmet";
+import { rateLimit } from "express-rate-limit";
 import express from "express";
 import pool from "./db/connection.js";
 
@@ -22,7 +24,36 @@ const app = express();
 // GLOBAL MIDDLEWARE
 // =========================================
 
-app.use(cors());
+const allowedOrigins = (
+    process.env.CORS_ALLOWED_ORIGINS ||
+    "http://localhost:5173,http://127.0.0.1:5173"
+).split(",").map(origin => origin.trim()).filter(Boolean);
+
+app.use(helmet());
+
+app.use(cors({
+    origin(origin, callback) {
+        callback(null, !origin || allowedOrigins.includes(origin));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+const apiLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 300,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        error: {
+            code: "RATE_LIMIT_EXCEEDED",
+            message: "Too many requests. Please try again later."
+        }
+    }
+});
+
+app.use("/api/v1", apiLimiter);
 
 app.use(express.json({
     limit: "1mb"
@@ -35,14 +66,32 @@ app.use(express.json({
 app.use("/api/v1/profile", profileRoutes);
 
 // Intelli Analysis API
+const analysisLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 20,
+    standardHeaders: "draft-7",
+    legacyHeaders: false,
+    message: {
+        success: false,
+        error: {
+            code: "RATE_LIMIT_EXCEEDED",
+            message: "Too many analysis requests. Please try again later."
+        }
+    }
+});
+
+app.post(
+    "/api/v1/issues/:owner/:repo/:number/analysis",
+    analysisLimiter
+);
+
 app.use("/api/v1/issues", intelliAnalysisRoutes);
 
 
 app.use("/api/v1/issues", issueRoutes);
 app.use("/api/v1/contributions", contributionRoutes);
 
-// Existing issue API
-app.use("/api/v1/issues", issueRoutes);
+
 
 app.use("/api/v1/recommendations", recommendationRoutes);
 
