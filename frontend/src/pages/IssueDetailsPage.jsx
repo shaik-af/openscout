@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -180,7 +180,7 @@ export default function IssueDetailsPage() {
 
 function IssueDetailsContent() {
   const { owner, repo, number } = useParams();
-  const navigate = useNavigate();
+  
 
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -239,23 +239,16 @@ function IssueDetailsContent() {
     ? verifiedIssueUrl(details.issue, owner, repo, number)
     : null;
 
-  function handleBack() {
-    if (window.history.state?.idx > 0) {
-      navigate(-1);
-    } else {
-      navigate("/discover");
-    }
-  }
+  
 
   return (
     <main className="issue-details-page">
-      <button
-        type="button"
-        className="issue-back-button"
-        onClick={handleBack}
+      <Link
+        to="/discover"
+        className="os-page-back-link"
       >
-        ← Back
-      </button>
+        {'\u2190'} Back to Discover
+      </Link>
 
       {loading && (
         <div
@@ -296,10 +289,6 @@ function IssueDetailsContent() {
       {!loading && !error && details && (
         <>
           <header className="issue-details-header">
-            <p className="issue-details-eyebrow">
-              OPENSCOUT / ISSUE DETAILS
-            </p>
-
             <div className="issue-details-meta">
               <span>{details.issue.repositoryName}</span>
               <span>Issue #{details.issue.number}</span>

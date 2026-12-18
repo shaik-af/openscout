@@ -1,0 +1,99 @@
+<svg viewBox="0 0 1344 756"
+     preserveAspectRatio="none"
+     xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+        <linearGradient id="osOlive"
+            x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#769640" stop-opacity=".13"/>
+            <stop offset="45%" stop-color="#91a23b" stop-opacity=".11"/>
+            <stop offset="75%" stop-color="#a79430" stop-opacity=".10"/>
+            <stop offset="100%" stop-color="#ba8728" stop-opacity=".07"/>
+        </linearGradient>
+
+        <linearGradient id="osAmber"
+            x1="0%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#628a34" stop-opacity=".025"/>
+            <stop offset="55%" stop-color="#80952b" stop-opacity=".055"/>
+            <stop offset="100%" stop-color="#c18d29" stop-opacity=".09"/>
+        </linearGradient>
+
+        <linearGradient id="osGreen"
+            x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#20865b" stop-opacity=".16"/>
+            <stop offset="48%" stop-color="#227d51" stop-opacity=".13"/>
+            <stop offset="100%" stop-color="#4b8534" stop-opacity=".075"/>
+        </linearGradient>
+
+        <linearGradient id="osTeal"
+            x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#188464" stop-opacity=".09"/>
+            <stop offset="60%" stop-color="#28784a" stop-opacity=".075"/>
+            <stop offset="100%" stop-color="#638b36" stop-opacity=".045"/>
+        </linearGradient>
+
+        <linearGradient id="osUpperStroke">
+            <stop offset="0%" stop-color="#739f39" stop-opacity=".22"/>
+            <stop offset="50%" stop-color="#83ae38" stop-opacity=".30"/>
+            <stop offset="100%" stop-color="#a0ad3b" stop-opacity=".19"/>
+        </linearGradient>
+
+        <linearGradient id="osLowerStroke">
+            <stop offset="0%" stop-color="#4d9a58" stop-opacity=".29"/>
+            <stop offset="55%" stop-color="#639d46" stop-opacity=".24"/>
+            <stop offset="100%" stop-color="#7eae37" stop-opacity=".17"/>
+        </linearGradient>
+    </defs>
+
+    <path
+        d="M1066 0
+           C1054 62 1070 93 1113 112
+           C1153 130 1178 124 1212 162
+           C1247 200 1260 244 1312 250
+           C1334 253 1355 246 1380 230
+           L1380 0 Z"
+        fill="url(#osOlive)"/>
+
+    <path
+        d="M1105 0
+           C1088 60 1112 91 1155 105
+           C1200 119 1216 157 1245 184
+           C1271 209 1319 235 1380 190
+           L1380 0 Z"
+        fill="url(#osAmber)"/>
+
+    <path
+        d="M1015 0
+           C1014 66 1028 98 1079 113
+           C1135 130 1169 118 1209 161
+           C1252 207 1281 237 1360 210"
+        fill="none"
+        stroke="url(#osUpperStroke)"
+        stroke-width="1.5"/>
+
+    <path
+        d="M-30 562
+           C17 532 58 557 96 589
+           C147 633 183 612 229 644
+           C271 674 278 723 299 780
+           L-30 780 Z"
+        fill="url(#osGreen)"/>
+
+    <path
+        d="M-30 616
+           C26 564 71 607 113 634
+           C154 660 192 644 224 677
+           C254 704 260 741 282 780
+           L-30 780 Z"
+        fill="url(#osTeal)"/>
+
+    <path
+        d="M-20 595
+           C28 570 77 589 119 625
+           C170 669 211 642 265 665
+           C311 684 332 715 345 780"
+        fill="none"
+        stroke="url(#osLowerStroke)"
+        stroke-width="1.5"/>
+
+</svg>

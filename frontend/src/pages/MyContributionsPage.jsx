@@ -1008,10 +1008,6 @@ export default function MyContributionsPage() {
         <section className="my-contributions-page">
             <header className="contributions-heading">
                 <div>
-                    <p className="contributions-eyebrow">
-                        OPENSCOUT / CONTRIBUTIONS
-                    </p>
-
                     <h1>My Contributions</h1>
 
                     <p className="contributions-subtitle">
@@ -1021,12 +1017,7 @@ export default function MyContributionsPage() {
                     </p>
                 </div>
 
-                <Link
-                    to="/discover"
-                    className="contributions-discover-link"
-                >
-                    Discover Issues →
-                </Link>
+                
             </header>
 
             <ContributionDashboard

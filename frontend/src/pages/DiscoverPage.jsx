@@ -1,4 +1,4 @@
-﻿
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { fetchRecommendations } from "../services/recommendationApi.js";
@@ -133,10 +133,6 @@ export default function DiscoverPage() {
     <div className="discover-dashboard">
       <div className="discover-heading">
         <div>
-          <p className="discover-eyebrow">
-            OPENSCOUT / DISCOVER
-          </p>
-
           <h1>Discover Your Next Contribution</h1>
 
           <p className="discover-subtitle">
