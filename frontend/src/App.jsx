@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "./services/api.js";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -703,7 +704,7 @@ function App() {
         const userId = getClientId()
 
         const response = await fetch(
-          `http://localhost:5000/api/v1/profile?userId=${encodeURIComponent(userId)}`
+          `${API_BASE_URL}/profile?userId=${encodeURIComponent(userId)}`
         )
 
         if (response.status === 404) {
@@ -848,7 +849,7 @@ function App() {
       const userId = profileData.userId
 
       const checkResponse = await fetch(
-        `http://localhost:5000/api/v1/profile?userId=${encodeURIComponent(userId)}`
+        `${API_BASE_URL}/profile?userId=${encodeURIComponent(userId)}`
       )
 
       let method
@@ -863,8 +864,8 @@ function App() {
 
       const saveResponse = await fetch(
         method === 'POST'
-          ? 'http://localhost:5000/api/v1/profile'
-          : `http://localhost:5000/api/v1/profile?userId=${encodeURIComponent(userId)}`,
+          ? `${API_BASE_URL}/profile`
+          : `${API_BASE_URL}/profile?userId=${encodeURIComponent(userId)}`,
         {
           method,
           headers: {
