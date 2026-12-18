@@ -52,6 +52,9 @@ function OpenScoutSymbol() {
 
 export default function AppLayout() {
     const location = useLocation();
+    const [profileReady, setProfileReady] = useThemeState(false);
+    const showFullNavigation =
+        !location.pathname.startsWith("/profile") || profileReady;
     const headerRef = useRef(null);
     const navRef = useRef(null);
 
@@ -136,7 +139,7 @@ export default function AppLayout() {
                 "--os-header-height"
             );
         };
-    }, [location.pathname]);
+    }, [location.pathname, showFullNavigation]);
 
     return (
         <div className={`app-shell ${pageClass}`}>
@@ -150,7 +153,7 @@ export default function AppLayout() {
                 ref={headerRef}
             >
                 <NavLink
-                    to="/discover"
+                    to={showFullNavigation ? "/discover" : "/profile"}
                     className="app-brand"
                 >
                     <OpenScoutSymbol />
@@ -163,6 +166,7 @@ export default function AppLayout() {
                     ref={navRef}
                 >
           <OpenScoutThemeSwitch />
+                    {showFullNavigation && (<>
                     <NavLink
                         to="/discover"
                         className={({ isActive }) =>
@@ -180,6 +184,7 @@ export default function AppLayout() {
                     >
                         My Contributions
                     </NavLink>
+                    </>)}
 
                     <NavLink
                         to="/profile"
@@ -191,7 +196,7 @@ export default function AppLayout() {
             </header>
 
             <main className="app-content">
-                <Outlet />
+                <Outlet context={setProfileReady} />
             </main>
         </div>
     );

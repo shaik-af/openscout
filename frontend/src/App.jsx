@@ -1,3 +1,4 @@
+import { useOutletContext } from "react-router-dom"
 import { API_BASE_URL } from "./services/api.js";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useState, useEffect } from 'react'
@@ -688,6 +689,11 @@ function App() {
   const [successMessage, setSuccessMessage] = useState('')
 
   const [profileStatus, setProfileStatus] = useState('checking')
+  const setProfileReady = useOutletContext()
+
+  useEffect(() => {
+    setProfileReady?.(profileStatus === 'returning')
+  }, [profileStatus, setProfileReady])
   const [isEditingProfile, setIsEditingProfile] = useState(false)
   const [checkAttempt, setCheckAttempt] = useState(0)
 
@@ -896,6 +902,7 @@ function App() {
 
 
       if (method === 'POST' || profileStatus === 'onboarding') {
+        setProfileReady?.(true)
         navigate('/discover', { replace: true })
         return
       }
